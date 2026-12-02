@@ -1,0 +1,1889 @@
+[
+ {
+  "id": "bryan",
+  "name": "Bryan",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: mid.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Vanguard Spear!\"",
+    "text": "Vanguard Spear"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Spearfall!\"",
+    "text": "Spearfall"
+   }
+  ]
+ },
+ {
+  "id": "jonneil",
+  "name": "Jonneil",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: low.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Thousand Fists of Khan!\"",
+    "text": "Thousand Fists of Khan"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Khan’s Riddle!\"",
+    "text": "Khan’s Riddle"
+   }
+  ]
+ },
+ {
+  "id": "ranelle",
+  "name": "Ranelle",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: mid.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Skyblender Strike!\"",
+    "text": "Skyblender Strike"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Thunder Salvo!\"",
+    "text": "Thunder Salvo"
+   }
+  ]
+ },
+ {
+  "id": "yokan",
+  "name": "Yokan",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: low.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Frozen Heart!\"",
+    "text": "Frozen Heart"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Glacial Divide!\"",
+    "text": "Glacial Divide"
+   }
+  ]
+ },
+ {
+  "id": "dice",
+  "name": "Dice",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: higher, younger.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Shadow Ambush!\"",
+    "text": "Shadow Ambush"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Web of Shadows!\"",
+    "text": "Web of Shadows"
+   }
+  ]
+ },
+ {
+  "id": "roj",
+  "name": "Roj",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: mid.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Dawnbreaker!\"",
+    "text": "Dawnbreaker"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Cathedral Light!\"",
+    "text": "Cathedral Light"
+   }
+  ]
+ },
+ {
+  "id": "hope",
+  "name": "Hope",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: higher, younger.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Stolen Nebula!\"",
+    "text": "Stolen Nebula"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Thief’s Starfall!\"",
+    "text": "Thief’s Starfall"
+   }
+  ]
+ },
+ {
+  "id": "miguel",
+  "name": "Miguel",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: mid.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Ranger Strike!\"",
+    "text": "Ranger Strike"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Arrowstorm!\"",
+    "text": "Arrowstorm"
+   }
+  ]
+ },
+ {
+  "id": "bennedic",
+  "name": "Bennedic",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: low, rough and gritty.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Unleash the Beast!\"",
+    "text": "Unleash the Beast"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Cursed Rend!\"",
+    "text": "Cursed Rend"
+   }
+  ]
+ },
+ {
+  "id": "fallan",
+  "name": "Fallan",
+  "faction": null,
+  "kind": "male",
+  "hint": "Voice: mid.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Apollo’s Answer!\"",
+    "text": "Apollo’s Answer"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Elemental Eclipse!\"",
+    "text": "Elemental Eclipse"
+   }
+  ]
+ },
+ {
+  "id": "clephus",
+  "name": "Clephus",
+  "faction": "Sigma",
+  "kind": "male",
+  "hint": "Voice: low.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Sigma Dominion!\"",
+    "text": "Sigma Dominion"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Nightfall Edict!\"",
+    "text": "Nightfall Edict"
+   }
+  ]
+ },
+ {
+  "id": "karl",
+  "name": "Karl",
+  "faction": "Sigma",
+  "kind": "male",
+  "hint": "Voice: higher, younger.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Razor Rush!\"",
+    "text": "Razor Rush"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Genesis Fracture!\"",
+    "text": "Genesis Fracture"
+   }
+  ]
+ },
+ {
+  "id": "farrol",
+  "name": "Farrol",
+  "faction": "Sigma",
+  "kind": "male",
+  "hint": "Voice: deep, rough and gritty.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Groundbreaker!\"",
+    "text": "Groundbreaker"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Seismic Uppercut!\"",
+    "text": "Seismic Uppercut"
+   }
+  ]
+ },
+ {
+  "id": "mohammad",
+  "name": "Mohammad",
+  "faction": "Sigma",
+  "kind": "elder",
+  "hint": "Older man: slower, weathered, measured.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Seal of the Breach!\"",
+    "text": "Seal of the Breach"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Warding Storm!\"",
+    "text": "Warding Storm"
+   }
+  ]
+ },
+ {
+  "id": "denni",
+  "name": "Denni",
+  "faction": "Sigma",
+  "kind": "male",
+  "hint": "Voice: deep, rough and gritty.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Piston Overdrive!\"",
+    "text": "Piston Overdrive"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Turbine Breaker!\"",
+    "text": "Turbine Breaker"
+   }
+  ]
+ },
+ {
+  "id": "alberto",
+  "name": "Alberto",
+  "faction": "New Ciphers",
+  "kind": "male",
+  "hint": "Voice: mid.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Crossfire!\"",
+    "text": "Crossfire"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Mercenary’s Charge!\"",
+    "text": "Mercenary’s Charge"
+   }
+  ]
+ },
+ {
+  "id": "aljo",
+  "name": "Aljo",
+  "faction": "New Ciphers",
+  "kind": "male",
+  "hint": "Voice: mid.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Oracle Protocol!\"",
+    "text": "Oracle Protocol"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Checkmate!\"",
+    "text": "Checkmate"
+   }
+  ]
+ },
+ {
+  "id": "robin",
+  "name": "Robin",
+  "faction": "New Ciphers",
+  "kind": "male",
+  "hint": "Voice: low.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Sevenfold Gate!\"",
+    "text": "Sevenfold Gate"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Sage’s Prism!\"",
+    "text": "Sage’s Prism"
+   }
+  ]
+ },
+ {
+  "id": "carlson",
+  "name": "Carlson",
+  "faction": "New Ciphers",
+  "kind": "male",
+  "hint": "Voice: mid.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Last Rodeo!\"",
+    "text": "Last Rodeo"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"High Noon!\"",
+    "text": "High Noon"
+   }
+  ]
+ },
+ {
+  "id": "fred",
+  "name": "Fred",
+  "faction": "New Ciphers",
+  "kind": "male",
+  "hint": "Voice: low.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Overclock!\"",
+    "text": "Overclock"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Orb of Clarity!\"",
+    "text": "Orb of Clarity"
+   }
+  ]
+ },
+ {
+  "id": "asmodeus",
+  "name": "Asmodeus",
+  "faction": "Villains",
+  "kind": "male",
+  "hint": "Voice: deep, rough and gritty.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Crown of Cinders!\"",
+    "text": "Crown of Cinders"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Judgment of the Prince!\"",
+    "text": "Judgment of the Prince"
+   }
+  ]
+ },
+ {
+  "id": "gensys",
+  "name": "Gensys",
+  "faction": "Villains",
+  "kind": "robot",
+  "hint": "Machine: flat and clipped. Record a clean take; I can add a light metallic tone.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Plate Swarm!\"",
+    "text": "Plate Swarm"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Harvest Protocol!\"",
+    "text": "Harvest Protocol"
+   }
+  ]
+ },
+ {
+  "id": "enigma",
+  "name": "Enigma",
+  "faction": "Villains",
+  "kind": "monster",
+  "hint": "Monster: go low and rough. Speak naturally if you like; I will deepen it.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Event Horizon!\"",
+    "text": "Event Horizon"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Legeon!\"",
+    "text": "Legeon"
+   }
+  ]
+ },
+ {
+  "id": "ivanov",
+  "name": "Ivanov",
+  "faction": "New Ciphers",
+  "kind": "robot",
+  "hint": "Machine: flat and clipped. Record a clean take; I can add a light metallic tone.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Phase Collapse!\"",
+    "text": "Phase Collapse"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Echo of Enigma!\"",
+    "text": "Echo of Enigma"
+   }
+  ]
+ },
+ {
+  "id": "gary",
+  "name": "Gary",
+  "faction": "Ifrit",
+  "kind": "male",
+  "hint": "Voice: higher, younger.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Dead Channel!\"",
+    "text": "Dead Channel"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Root Access!\"",
+    "text": "Root Access"
+   }
+  ]
+ },
+ {
+  "id": "fernan",
+  "name": "Fernan",
+  "faction": "Ifrit",
+  "kind": "male",
+  "hint": "Voice: low.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Crescent Draw!\"",
+    "text": "Crescent Draw"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Last Watch!\"",
+    "text": "Last Watch"
+   }
+  ]
+ },
+ {
+  "id": "roj-demon",
+  "name": "Demon Roj",
+  "faction": "Ifrit",
+  "kind": "monster",
+  "hint": "Monster: go low and rough. Speak naturally if you like; I will deepen it.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Black Refrain!\"",
+    "text": "Black Refrain"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Ashen Requiem!\"",
+    "text": "Ashen Requiem"
+   }
+  ]
+ },
+ {
+  "id": "brayan",
+  "name": "Listher",
+  "faction": "Archangels’ Initiative",
+  "kind": "male",
+  "hint": "Voice: deep, rough and gritty.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Archangel’s Measure!\"",
+    "text": "Archangel’s Measure"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Choirbreaker!\"",
+    "text": "Choirbreaker"
+   }
+  ]
+ },
+ {
+  "id": "thazar",
+  "name": "Thazar",
+  "faction": "The Cult",
+  "kind": "elder",
+  "hint": "Older man: slower, weathered, measured.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Vessel Rite!\"",
+    "text": "Vessel Rite"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Final Offering!\"",
+    "text": "Final Offering"
+   }
+  ]
+ },
+ {
+  "id": "azazel",
+  "name": "Azazel",
+  "faction": "Hell",
+  "kind": "monster",
+  "hint": "Monster: go low and rough. Speak naturally if you like; I will deepen it.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Hellfire Throne!\"",
+    "text": "Hellfire Throne"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"King’s Inferno!\"",
+    "text": "King’s Inferno"
+   }
+  ]
+ },
+ {
+  "id": "tyrone",
+  "name": "Tyrone",
+  "faction": "Villains",
+  "kind": "male",
+  "hint": "Voice: low.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Demon Morph!\"",
+    "text": "Demon Morph"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Thirteen Pillars!\"",
+    "text": "Thirteen Pillars"
+   }
+  ]
+ },
+ {
+  "id": "shtrgoi",
+  "name": "Shtrgoi",
+  "faction": "Shtrigoi",
+  "kind": "monster",
+  "hint": "Monster: go low and rough. Speak naturally if you like; I will deepen it.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Bloodline!\"",
+    "text": "Bloodline"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"First Hunt!\"",
+    "text": "First Hunt"
+   }
+  ]
+ },
+ {
+  "id": "vankov",
+  "name": "Vankov",
+  "faction": "The Ivan Array",
+  "kind": "elder",
+  "hint": "Older man: slower, weathered, measured.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Father’s Call!\"",
+    "text": "Father’s Call"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Sync Lock!\"",
+    "text": "Sync Lock"
+   }
+  ]
+ },
+ {
+  "id": "clark",
+  "name": "Clark",
+  "faction": "New Hunters’ Society",
+  "kind": "male",
+  "hint": "Voice: mid.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Orbital Lock!\"",
+    "text": "Orbital Lock"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Orb Barrage!\"",
+    "text": "Orb Barrage"
+   }
+  ]
+ },
+ {
+  "id": "juster",
+  "name": "Juster",
+  "faction": "Tyrone’s Court",
+  "kind": "male",
+  "hint": "Voice: higher, younger.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Crimson Curtain!\"",
+    "text": "Crimson Curtain"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Final Encore!\"",
+    "text": "Final Encore"
+   }
+  ]
+ },
+ {
+  "id": "jester",
+  "name": "Jester",
+  "faction": "Tyrone’s Court",
+  "kind": "male",
+  "hint": "Voice: higher, younger.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Blue Bell Toll!\"",
+    "text": "Blue Bell Toll"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Cold Open!\"",
+    "text": "Cold Open"
+   }
+  ]
+ },
+ {
+  "id": "berico",
+  "name": "Berico",
+  "faction": "The Couple",
+  "kind": "male",
+  "hint": "Voice: deep, rough and gritty.",
+  "lines": [
+   {
+    "key": "attack-1",
+    "label": "Light attack",
+    "prompt": "Short sharp shout. e.g. \"Hah!\""
+   },
+   {
+    "key": "attack-2",
+    "label": "Medium attack",
+    "prompt": "Stronger shout. e.g. \"Hyah!\""
+   },
+   {
+    "key": "attack-3",
+    "label": "Heavy attack",
+    "prompt": "Big committed yell. e.g. \"Raaah!\" or \"Take this!\""
+   },
+   {
+    "key": "pain-1",
+    "label": "Light hit",
+    "prompt": "Short grunt when hit. e.g. \"Ugh!\""
+   },
+   {
+    "key": "pain-2",
+    "label": "Heavy hit",
+    "prompt": "Hurt, louder. e.g. \"Argh!\""
+   },
+   {
+    "key": "ko",
+    "label": "Knockout",
+    "prompt": "Falling down defeated. A long cry or groan, about 1 second."
+   },
+   {
+    "key": "super-1",
+    "label": "Super 1",
+    "prompt": "Shout the move name: \"Breach Fault!\"",
+    "text": "Breach Fault"
+   },
+   {
+    "key": "super-2",
+    "label": "Super 2",
+    "prompt": "Shout the move name: \"Sundering Charge!\"",
+    "text": "Sundering Charge"
+   }
+  ]
+ }
+]

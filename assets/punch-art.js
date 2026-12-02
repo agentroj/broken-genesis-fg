@@ -32,6 +32,7 @@ function groundedSprite(sprite,groundBand=.16) {
 }
 
 function battleForm(fighter) {
+  if(fighter.fury&&actionFrames.has('idle/geronimo-fury')) return 'geronimo-fury';
   if(fighter.awakened) return 'azazel-beast';
   if(fighter.giant) return fighter.id==='vankov'?'vankov-mega':'gensys-giant';
   if(fighter.ascended) return 'enigma-rift';
@@ -68,14 +69,17 @@ function punchCel(fighter,gear) {
 function drawPunchCel(fighter,standing,height,cel) {
   const {sprite,contact,power,illustrated}=cel;
   const move=fighter.move;
-  const body=sprite??standing;
-  if(!contact){
+  // Fighters without a drawn side-view idle hold their guard stance before and after the punch.
+  const rest=!sprite&&!contact&&typeof moveRestPose==='function'?moveRestPose(fighter):null;
+  const body=sprite??rest??standing;
+  if(!contact&&!rest){
     // Anticipation and recovery use the original proportions and pivot on the feet.
     ctx.rotate(sprite?0:-Math.sin(Math.min(1,move.t/Math.max(1,move.wind))*Math.PI)*.085);
   }
   const reach=contact?{lp:3,mp:8,hp:12}[power]:0;
   const contactScale=illustrated?{lp:.94,mp:.94,hp:fighter.id==='farrol'?1.14:.99}[power]:.95;
-  const scale=contact?poseHeightScale(battleForm(fighter),'punch',contactScale):(sprite?.h ? .91 : 1);
+  const scale=contact?poseHeightScale(battleForm(fighter),'punch',contactScale):
+    rest?(rest.poseScale??guardPoseScale(battleForm(fighter))):(sprite?.h ? .91 : 1);
   const drawHeight=Math.min(height*scale,Math.max(1,fighter.y-5));
   const groundOffset=(body.groundOffset??0)*drawHeight/body.h;
   paintSprite(ctx,body,reach+groundOffset,0,drawHeight);

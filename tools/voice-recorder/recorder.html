@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Recorder</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d14;--panel:#161a26;--edge:#2c3245;--text:#f3ecdf;--dim:#a59d90;--gold:#ffd27d;--rec:#ff4a3d;--ok:#4be096;--warn:#ffb347}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif;height:100vh;display:grid;grid-template-columns:260px 1fr}
+aside{border-right:1px solid var(--edge);overflow:auto;padding:12px}
+aside h1{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:4px 4px 10px}
+aside button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;color:var(--text);border:1px solid transparent;border-radius:6px;padding:7px 9px;cursor:pointer;font:inherit}
+aside button:hover{border-color:var(--edge)}
+aside button[aria-current=true]{background:var(--panel);border-color:var(--gold)}
+aside button .count{color:var(--dim);font-variant-numeric:tabular-nums}
+aside button.done .count{color:var(--ok)}
+main{overflow:auto;padding:24px clamp(16px,4vw,48px)}
+header h2{margin:0;font-size:32px;letter-spacing:.04em}
+header p{margin:4px 0 0;color:var(--dim)}
+.hint{margin-top:10px;padding:10px 12px;border-left:3px solid var(--gold);background:var(--panel);border-radius:4px}
+.lines{display:grid;gap:10px;margin-top:20px}
+.line{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--edge);border-radius:8px;background:var(--panel)}
+.line[aria-current=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.line h3{margin:0;font-size:15px}
+.line p{margin:2px 0 0;color:var(--dim)}
+.line .status{font-size:13px;margin-top:4px}
+.status.saved{color:var(--ok)} .status.warn{color:var(--warn)}
+.controls{display:flex;gap:8px}
+.controls button{font:inherit;color:var(--text);background:#232839;border:1px solid var(--edge);border-radius:6px;padding:8px 12px;cursor:pointer}
+.controls button:disabled{opacity:.4;cursor:default}
+.controls .record{min-width:92px;font-weight:700}
+.recording .record{background:var(--rec);border-color:var(--rec)}
+meter{width:100%;height:8px;margin-top:8px}
+.keys{margin-top:22px;color:var(--dim);font-size:13px}
+kbd{border:1px solid var(--edge);border-radius:4px;padding:1px 5px;background:var(--panel)}
+.mic-error{color:var(--rec);margin-top:12px}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:180px 1fr}aside{border-right:0;border-bottom:1px solid var(--edge)}}
+</style>
+<aside><h1>Male fighters</h1><div id="list"></div></aside>
+<main>
+  <header><h2 id="name"></h2><p id="meta"></p><div class="hint" id="hint"></div></header>
+  <div class="lines" id="lines"></div>
+  <p class="mic-error" id="micError" hidden></p>
+  <p class="keys"><kbd>Space</kbd> record / stop · <kbd>P</kbd> play take · <kbd>Enter</kbd> or <kbd>↓</kbd> next line · <kbd>↑</kbd> previous line · Each take saves automatically; recording again replaces it.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let cast=[], done={}, fighter=0, line=0, stream=null, recorder=null, chunks=[], meterTimer=null, stopTimer=null, lastTake=new Map();
+const maxSeconds=4;
+
+async function loadState(){
+  cast=await (await fetch('lines.json')).json();
+  done=await (await fetch('/status')).json();
+  const first=cast.findIndex(c=>(done[c.id]?.length??0)<c.lines.length);
+  fighter=Math.max(0,first);
+  renderList();selectFighter(fighter);
+}
+function renderList(){
+  $('list').replaceChildren(...cast.map((c,i)=>{
+    const b=document.createElement('button'), n=done[c.id]?.length??0;
+    b.innerHTML='<span></span><span class="count"></span>';
+    b.firstChild.textContent=c.name;b.lastChild.textContent=n+'/'+c.lines.length;
+    b.className=n>=c.lines.length?'done':'';
+    b.setAttribute('aria-current',i===fighter);
+    b.onclick=()=>selectFighter(i);
+    return b;
+  }));
+}
+function selectFighter(i){
+  fighter=i;const c=cast[i];
+  $('name').textContent=c.name;
+  $('meta').textContent=[c.faction,c.kind].filter(Boolean).join(' · ');
+  $('hint').textContent=c.hint;
+  const have=new Set(done[c.id]??[]);
+  line=Math.max(0,c.lines.findIndex(l=>!have.has(l.key)));
+  renderLines();renderList();
+}
+function renderLines(){
+  const c=cast[fighter], have=new Set(done[c.id]??[]);
+  $('lines').replaceChildren(...c.lines.map((l,i)=>{
+    const card=document.createElement('section');card.className='line';card.setAttribute('aria-current',i===line);
+    card.innerHTML='<div><h3></h3><p></p><div class="status"></div><meter min="0" max="1" value="0" hidden></meter></div><div class="controls"><button class="record">Record</button><button class="play">Play</button></div>';
+    card.querySelector('h3').textContent=(i+1)+'. '+l.label;
+    card.querySelector('p').textContent=l.prompt;
+    const status=card.querySelector('.status');
+    if(have.has(l.key)){status.textContent='Saved';status.className='status saved';}
+    card.querySelector('.record').onclick=()=>{line=i;toggleRecord();};
+    card.querySelector('.play').onclick=()=>{line=i;play();};
+    card.querySelector('.play').disabled=!have.has(l.key);
+    card.onclick=e=>{if(e.target.tagName!=='BUTTON'&&!recorder){line=i;renderLines();}};
+    return card;
+  }));
+  $('lines').children[line]?.scrollIntoView({block:'nearest'});
+}
+function card(){return $('lines').children[line];}
+
+async function ensureMic(){
+  if(stream) return stream;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+    $('micError').hidden=true;
+    return stream;
+  }catch(error){
+    $('micError').textContent='Microphone unavailable: '+error.message+'. Allow microphone access for this page and try again.';
+    $('micError').hidden=false;
+    throw error;
+  }
+}
+async function toggleRecord(){
+  if(recorder){recorder.stop();return;}
+  await ensureMic();
+  renderLines();
+  const el=card();el.classList.add('recording');
+  el.querySelector('.record').textContent='Stop';
+  const meter=el.querySelector('meter');meter.hidden=false;
+  const ctx=new AudioContext(), analyser=ctx.createAnalyser();
+  ctx.createMediaStreamSource(stream).connect(analyser);
+  const data=new Float32Array(analyser.fftSize);
+  meterTimer=setInterval(()=>{analyser.getFloatTimeDomainData(data);meter.value=Math.min(1,Math.max(...data.map(Math.abs))*1.4);},50);
+  chunks=[];
+  recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>chunks.push(e.data);
+  recorder.onstop=async()=>{
+    clearInterval(meterTimer);clearTimeout(stopTimer);ctx.close();
+    const blob=new Blob(chunks,{type:recorder.mimeType});recorder=null;
+    await save(blob);
+  };
+  recorder.start();
+  stopTimer=setTimeout(()=>recorder?.stop(),maxSeconds*1000);
+}
+async function save(blob){
+  const c=cast[fighter], l=c.lines[line];
+  const decoder=new AudioContext();
+  const audio=await decoder.decodeAudioData(await blob.arrayBuffer());
+  decoder.close();
+  const samples=audio.getChannelData(0);
+  const peak=samples.reduce((max,v)=>Math.max(max,Math.abs(v)),0);
+  const wav=encodeWav(samples,audio.sampleRate);
+  lastTake.set(c.id+'/'+l.key,URL.createObjectURL(new Blob([wav],{type:'audio/wav'})));
+  const response=await fetch('/save?fighter='+c.id+'&line='+l.key,{method:'POST',body:wav});
+  if(!response.ok){alert('Could not save the take.');return;}
+  done[c.id]=[...new Set([...(done[c.id]??[]),l.key])];
+  const warning=peak>.98?'Saved, but it clipped. Step back a little and try again if it sounds harsh.':peak<.06?'Saved, but it is very quiet. Move closer or speak louder.':'';
+  if(line<c.lines.length-1&&!warning) line++;
+  renderLines();renderList();
+  if(warning){const s=card().querySelector('.status');s.textContent=warning;s.className='status warn';}
+}
+function encodeWav(samples,rate){
+  const buffer=new ArrayBuffer(44+samples.length*2), view=new DataView(buffer);
+  const text=(offset,str)=>[...str].forEach((ch,i)=>view.setUint8(offset+i,ch.charCodeAt(0)));
+  text(0,'RIFF');view.setUint32(4,36+samples.length*2,true);text(8,'WAVE');text(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+  view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);
+  text(36,'data');view.setUint32(40,samples.length*2,true);
+  for(let i=0;i<samples.length;i++) view.setInt16(44+i*2,Math.max(-1,Math.min(1,samples[i]))*32767,true);
+  return buffer;
+}
+function play(){
+  const c=cast[fighter], l=c.lines[line];
+  const url=lastTake.get(c.id+'/'+l.key)??'recordings/'+c.id+'/'+l.key+'.wav?'+Date.now();
+  new Audio(url).play();
+}
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT') return;
+  const c=cast[fighter];
+  if(e.code==='Space'){e.preventDefault();toggleRecord();}
+  else if((e.key==='Enter'||e.key==='ArrowDown')&&!recorder){e.preventDefault();
+    if(line<c.lines.length-1){line++;renderLines();}else if(fighter<cast.length-1) selectFighter(fighter+1);}
+  else if(e.key==='ArrowUp'&&!recorder){e.preventDefault();if(line>0){line--;renderLines();}}
+  else if(e.key==='p'||e.key==='P') play();
+});
+loadState();
+</script>
+</html>

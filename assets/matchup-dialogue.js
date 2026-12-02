@@ -86,6 +86,11 @@ function relationLine(fighter,opponent,role) {
 }
 
 const finalBossLines = {
+  geronimo:{
+    default:'I heard every heart stop. Now you’ll hear them beating inside me.',
+    aljo:'I gave you the hours you wasted on these people. I’m taking them back.',
+    roj:'Put down the Book, Roj. I’ve already torn this future open.'
+  },
   gensys:{default:'Frame destroyed. The factory has already woken my next one.'},
   tyrone:{default:'Earth locked its doors while the other worlds burned. Now hear what is knocking.',asmodeus:'Keep your throne, Father. I’ll build my own hell.'},
   enigma:{default:'You followed Willard all this way. Now see what he was hiding.',ivanov:'Ivanov. The part of me inside you can hear this.'}

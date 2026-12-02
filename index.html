@@ -77,8 +77,8 @@ main:has(#select:not([hidden])){
 .select-picks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
 .select-picks button{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #roster{
-  --hero-columns:7;--villain-columns:4;--tile-rows:5;
-  min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(4px,1vw,12px);
+  --hero-columns:7;--villain-columns:6;--tile-rows:6;
+  min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(4px,1vw,12px);
   container-type:size;
 }
 .roster-side{
@@ -95,7 +95,7 @@ main:has(#select:not([hidden])){
 }
 .villains .roster-grid{grid-template-columns:repeat(var(--villain-columns),minmax(0,1fr))}
 #select .fighter{
-  height:clamp(25px,calc((100cqh - 32px) / var(--tile-rows) - 3px),94px);
+  height:clamp(25px,calc((100cqh - 32px) / var(--tile-rows) - 5px),94px);
   display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;min-width:0;
   padding:1px 0 2px;font-size:clamp(.47rem,1.3vmin,.76rem);font-weight:750;line-height:1.05;
   border-radius:4px;background:linear-gradient(160deg,#223947,#121c2b);
@@ -117,14 +117,14 @@ main:has(#select:not([hidden])){
 #select #assetStatus{position:fixed;inset:auto 8px 8px;background:#151823;margin:0;z-index:3}
 #select #assetStatus:empty{display:none}
 @media(max-width:600px){
-  #roster{--hero-columns:5;--villain-columns:3;--tile-rows:7;grid-template-columns:minmax(0,5fr) minmax(0,3fr)}
+  #roster{--hero-columns:5;--villain-columns:4;--tile-rows:8;grid-template-columns:minmax(0,5fr) minmax(0,4fr)}
   #select .wardrobe-card{flex-direction:column;text-align:center}
 }
 @media(max-width:365px){
-  #roster{--hero-columns:4;--tile-rows:9;grid-template-columns:minmax(0,4.5fr) minmax(0,3fr)}
+  #roster{--hero-columns:4;--tile-rows:10;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(orientation:landscape) and (max-height:440px){
-  #roster{--hero-columns:8;--villain-columns:4;--tile-rows:5;grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  #roster{--hero-columns:8;--villain-columns:6;--tile-rows:6;grid-template-columns:minmax(0,8fr) minmax(0,6fr)}
   #select .wardrobe-card{flex-direction:row;text-align:left}
   #select .wardrobe-card canvas{height:30px;width:31px}
   #select .wardrobe-card{min-height:28px}
@@ -450,23 +450,28 @@ button,select{font-size:1.06rem}
 <script src="assets/dialogue.js?rev=lour"></script>
 <script src="assets/season-four.js?rev=proportions"></script>
 <script src="assets/new-challengers.js?rev=proportions"></script>
+<script src="assets/custom-content.js?rev=qa20261202200758"></script>
 <script src="assets/story.js?rev=challengers"></script>
-<script src="assets/story-music.js?rev=challengers"></script>
+<script src="assets/story-music.js?rev=season5"></script>
 <script src="assets/season-two.js?rev=proportions"></script>
 <script src="assets/season-three.js?rev=proportions"></script>
-<script src="assets/matchup-dialogue.js?rev=zig"></script>
+<script src="assets/matchup-dialogue.js?rev=fury"></script>
 <script src="assets/second-supers.js?rev=lour"></script>
 <script src="assets/combat-animation.js?rev=proportions"></script>
 <script src="assets/combat-effects.js?rev=ifrit"></script>
 <script src="assets/battle-sprites.js?rev=weapon-art"></script>
-<script src="assets/punch-art.js?rev=zig"></script>
+<script src="assets/punch-art.js?rev=fury"></script>
 <script src="assets/action-sheets.js?rev=pose-audit"></script>
-<script src="assets/action-art.js?rev=pose-audit"></script>
+<script src="assets/action-art.js?rev=fury-poses"></script>
 <script src="assets/costume-sheets.js?rev=challengers"></script>
-<script src="assets/costumes.js?rev=challengers"></script>
-<script src="assets/fighter-look.js?rev=proportions"></script>
+<script src="assets/season-five-costumes.js?rev=1796212928"></script>
+<script src="assets/costumes.js?rev=fury"></script>
+<script src="assets/generated-poses.js?rev=anim3"></script>
+<script src="assets/pose-art.js?rev=qa20261202195607"></script>
+<script src="assets/fighter-look.js?rev=qa20261202200205"></script>
 <script src="assets/impact-effects.js?rev=impact2"></script>
-<script src="assets/announcer.js?rev=announcer"></script>
+<script src="assets/announcer.js?rev=final"></script>
+<script src="assets/fighter-voices.js?rev=qa20261201093927"></script>
 <script>
 const roster=[{id:'bryan',name:'BRYAN',style:'strategist',desc:'Technical reads and precise timing.',color:'#384357',accent:'#c9d2e0',speed:3.4,power:1.0,reach:116},{id:'jonneil',name:'JONNEIL',style:'grappler',desc:'Close combat and heavy throws.',color:'#5c7b62',accent:'#d7c08b',speed:2.9,power:1.35,reach:110},{id:'ranelle',name:'RANELLE',style:'soldier',desc:'Disciplined footwork and range.',color:'#9c7447',accent:'#d8e2c5',speed:3.5,power:1.05,reach:120},{id:'yokan',name:'YOKAN',style:'swordsman',desc:'Wounded blade fighter with resolve.',color:'#7a4b62',accent:'#d8e6ff',speed:3.2,power:1.25,reach:132},{id:'dice',name:'DICE',style:'shadowcraft',desc:'Living shadows and tricky angles.',color:'#24263d',accent:'#9b8cff',speed:3.7,power:1.0,reach:128},{id:'roj',name:'ROJ',style:'swordsman',desc:'Measured duelist with lost memories.',color:'#754038',accent:'#e7c786',speed:3.3,power:1.25,reach:134},{id:'hope',name:'HOPE',style:'thief',desc:'Fast hands and evasive movement.',color:'#4a6c8a',accent:'#e7b6d4',speed:4.4,power:.85,reach:108},{id:'miguel',name:'MIGUEL',style:'ranger',desc:'Patient ranged pressure.',color:'#52744d',accent:'#d9b36f',speed:3.1,power:1.1,reach:138},{id:'bennedic',name:'BENNEDIC',style:'cursed',desc:'Warrior power with a dangerous edge.',color:'#6d4f7d',accent:'#e48b74',speed:3.0,power:1.4,reach:118},{id:'fallan',name:'FALLAN',style:'sorcerer',desc:'Arcane control and punishing bursts.',color:'#624f98',accent:'#8a9cff',speed:3.0,power:1.3,reach:142},{id:'lynne',name:'LYNNE',style:'gambler',desc:'Unpredictable rhythm and sharp feints.',color:'#9b4b63',accent:'#f2d48a',artHeight:214,speed:4.0,power:.95,reach:118},
   {id:'clephus',name:'CLEPHUS',style:'dark element',desc:'Sigma’s leader controls the battlefield with dark energy.',color:'#e2daf5',accent:'#ac76ff',speed:3.5,power:1.13,reach:127,faction:'Sigma'},
@@ -495,14 +500,20 @@ for(const {projectile,skills,intro,win,loss,...entry} of [...seasonFourFighters,
   fighterDialogue[entry.id]={intro,win,loss};
   storyVoices[entry.id]={intro:intro[0],win:win[0],loss:loss[0]};
 }
-const villainFactions=new Set(['Sigma','Villains','Tyrone’s Court','The Couple']);
+// Characters made in the Database page.
+for(const {projectile,skills,intro,win,loss,costumes,story,voice,tint,...entry} of customFighters){
+  roster.push({...entry,custom:true,season:entry.season??1});
+  fighterDialogue[entry.id]={intro,win,loss};
+  storyVoices[entry.id]={intro:intro[0],win:win[0],loss:loss[0]};
+}
+const villainFactions=new Set(['Sigma','Villains','Tyrone’s Court','The Couple','Devi’s Parahumans']);
 const villainFighters=new Set(['thazar','azazel','shtrgoi','vankov']);
 function rosterSide(fighter) {
   if(fighter?.id==='karl') return 'heroes';
   return villainFactions.has(fighter?.faction)||villainFighters.has(fighter?.id)?'villains':'heroes';
 }
 const playableFighters=roster.flatMap((fighter,index)=>fighter.selectable===false?[]:[index]);
-const standaloneFighters=roster.filter(({id,faction})=>(faction&&id!=='tyrone')||id==='jonneil');
+const standaloneFighters=roster.filter(({id,faction,art})=>!art&&((faction&&id!=='tyrone')||id==='jonneil'));
 const leftFacingArt=new Set(['bryan','yokan']);
 const $ = id => document.getElementById(id);
 const canvas = $('game'), ctx = canvas.getContext('2d');
@@ -522,7 +533,7 @@ const projectilesByFighter = {
   denni: {shape:'piston', label:'Piston Shot', speed:9, color:'#ffb467', blast:48},
   tyrone: {shape:'nebula', label:'Abyss Bolt', speed:10, color:'#ce85ff'}
 };
-for(const {id,projectile} of [...shivaSkillSets,...seasonThreeFighters,...seasonFourFighters,...newChallengers]){
+for(const {id,projectile} of [...shivaSkillSets,...seasonThreeFighters,...seasonFourFighters,...newChallengers,...customFighters]){
   if(projectile) projectilesByFighter[id]=projectile;
 }
 const actions = {left:'Left',right:'Right',jump:'Jump',guard:'Guard',
@@ -571,7 +582,7 @@ function syncStoryMusic() {
     song=seasonThemes[campaign.season];
   }else if(screen==='battle'){
     const opponent=fighters[1];
-    const transformed=Boolean(opponent.demon||opponent.ascended||opponent.giant||opponent.awakened);
+    const transformed=Boolean(opponent.demon||opponent.ascended||opponent.giant||opponent.awakened||opponent.fury);
     key='fight:'+opponent.id+':'+transformed;
     song=fighterTheme(opponent.id,transformed);
   }
@@ -636,6 +647,7 @@ function audioUnlock() {
     effectsGain.connect(limiter).connect(audio.destination);
     mix();
     for(const name of new Set(Object.values(combatAudio).flat())) preloadEffect(name);
+    preloadVoiceClips();
   }
   if(audio.state!=='running') audio.resume().catch(()=>{});
 }
@@ -786,7 +798,10 @@ const arenaCatalog=[
   ['zig-foundry','Zig · Undercity Foundry',.75],
   ['zig-causeway','Zig · Relay Causeway',.75],
   ['zig-array','Zig · Ivan Array',.75],
-  ['zig-reactor','Zig · Seven-Core Reactor',.75]
+  ['zig-reactor','Zig · Seven-Core Reactor',.75],
+  ['earth-atlas-landing','Earth · Atlas Landing',.74],
+  ['roan-judgment-foundry','Roan · Judgment Foundry',.75],
+  ['earth-ninth-heaven','Ninth Heaven · Destiny Gate',.74]
 ];
 const lairIndex=arenaCatalog.findIndex(([asset])=>asset==='semmenelin-lair');
 const hadesIndex=arenaCatalog.findIndex(([asset])=>asset==='hades-gate');
@@ -800,16 +815,21 @@ function standaloneSprite(image) {
   pen.drawImage(image,0,0);
   return trimSprite(surface,pen);
 }
-Promise.all([loadPunchArtwork(),loadActionArtwork(),Promise.all(['cast-roster','hope-male','ranelle-gunner','bennedic-beast','semmenelin','tyrone','tyrone-demon','enigma-rift','apollo-spirit',
-  ...standaloneFighters.map(fighter=>fighter.id),...arenaCatalog.map(([asset])=>asset)].map(name=>loadImage('assets/'+name+(/^(earth|shiva|ifrit|zig)-/.test(name)?'.jpg':name==='honey'?'.png?rev=ifrit':'.png'))))])
-  .then(([,,[sheet,hope,ranelle,beast,dragon,tyrone,tyroneDemon,enigmaRift,apollo,...artwork]])=>{
+Promise.all([loadPunchArtwork(),loadActionArtwork(),loadCustomPoses(),loadGeneratedPoses(),loadPoseArt(),Promise.all(['cast-roster','hope-male','ranelle-gunner','bennedic-beast','semmenelin','tyrone','tyrone-demon','enigma-rift','apollo-spirit',
+  ...standaloneFighters.map(fighter=>fighter.id),...arenaCatalog.map(([asset])=>asset)].map(name=>loadImage('assets/'+name+(/^(earth|shiva|ifrit|zig|roan)-/.test(name)?'.jpg':name==='honey'?'.png?rev=ifrit':'.png'))))])
+  .then(([,,,,,[sheet,hope,ranelle,beast,dragon,tyrone,tyroneDemon,enigmaRift,apollo,...artwork]])=>{
     const portraits={hope,ranelle,tyrone};
     standaloneFighters.forEach(({id},i)=>{portraits[id]=artwork[i]});
     const backgrounds=artwork.slice(standaloneFighters.length);
-    roster.forEach(({id},i)=>{
+    roster.forEach(({id,art},i)=>{
+      // New characters drawn from an existing fighter get their own copy of that art.
+      if(art){sprites.push(cloneArt(sprites[roster.findIndex(entry=>entry.id===art)]));return;}
       const sprite=portraits[id]?standaloneSprite(portraits[id]):makeSprite(sheet,i);
       sprites.push(leftFacingArt.has(id)?flipSprite(sprite):sprite);
     });
+    applyPoseFixes();
+    applyPoseArt();
+    aliasCustomActionFrames();
     applyFighterTints(sprites);
     sprites.forEach(sprite=>mirrorSprites.push(makeMirrorSprite(sprite)));
     beastSprite=standaloneSprite(beast);
@@ -874,7 +894,9 @@ function selectRosterCostume(index,slot) {
   return outfitFrame(fighter.id,slot,'idle')??source;
 }
 let screen='splash', gameMode='arcade', storySeason=1, pick=0, selected=modePicks.arcade, matchPicks=[], waitingForKey=null;
-let dialogue=null, interlude=null, storyAdvanceAt=0;
+let dialogue=null, interlude=null, storyAdvanceAt=0, arcadePaused=false;
+// Arena picked on the select screen (null = random); kept for every round of the match.
+let chosenArena=null;
 let loreSeason=1, loreView='season', lorePreview=null;
 const held=new Set(), tapped=new Set(), touchHeld=new Set();
 const touchPointers=new Map();
@@ -892,7 +914,7 @@ function clearGameInput() {
   jumpTaps.fill(null); highJumpRequests.fill(false);
 }
 function acceptsFightInput() {
-  return screen==='battle'&&$('result').hidden&&!dialogue&&!interlude&&!roundOver;
+  return screen==='battle'&&$('result').hidden&&!arcadePaused&&!dialogue&&!interlude&&!roundOver;
 }
 function registerDirectionTap(player,direction,time,source) {
   const previousTap=directionTaps[player];
@@ -1049,9 +1071,11 @@ $('openSettings').onclick=()=>{renderBindings();show('settings')};
 $('settingsBack').onclick=$('selectBack').onclick=$('leave').onclick=()=>show('menu');
 $('changeFighters').onclick=()=>openSelection(gameMode);
 function updateCampaignButtons() {
-  for(const season of [1,2,3,4]) $('storySeason'+season).setAttribute('aria-pressed',season===storySeason);
+  for(const season of storySeasonNumbers) $('storySeason'+season).setAttribute('aria-pressed',season===storySeason);
 }
-for(const season of [1,2,3,4]){
+addCustomSeasonUi();
+const storySeasonNumbers=[1,2,3,4,...customSeasons.map(season=>season.number)];
+for(const season of storySeasonNumbers){
   $('storySeason'+season).onclick=()=>{
     storySeason=season;
     updateCampaignButtons();
@@ -1385,9 +1409,37 @@ const dragonBoss={id:'semmenelin',name:'SEMMENELIN',season:1,style:'Dragon',spee
 const tyroneBoss={id:'tyrone',name:'TYRONE',season:1,style:'Morpher',speed:3.2,power:1.06,reach:132,accent:'#ce85ff',maxHp:116};
 const tyroneDemon={...tyroneBoss,style:'Demon',speed:3.0,power:1.22,reach:151,maxHp:125};
 for(const {id,super:signature} of shivaSkillSets) signatureSupers[id]=signature;
-for(const {id,skills:[first,second]} of [...seasonThreeFighters,...seasonFourFighters,...newChallengers]){
+for(const {id,skills:[first,second]} of [...seasonThreeFighters,...seasonFourFighters,...newChallengers,...customFighters]){
   signatureSupers[id]=first;
   secondSupers[id]=second;
+}
+applyCustomSeasons();
+for(const custom of customFighters){
+  const story=custom.story??{};
+  characterStories[custom.id]=[story.title||custom.name,story.biography||custom.desc,story.opening||custom.desc];
+  if(story.epilogue&&characterEpilogues[custom.season]){
+    characterEpilogues[custom.season][custom.id]=story.epilogue;
+    if(story.epilogueTitle) characterEpilogueTitles[custom.season][custom.id]=story.epilogueTitle;
+  }
+  if(custom.costumes?.length) costumeDefinitions[custom.id]=custom.costumes.map(costume=>costume.name||null);
+
+  voiceProfiles[custom.id]=custom.voice??{kind:'male',f0:125};
+  if(custom.tint) fighterTints[custom.id]={...custom.tint,forms:[custom.id]};
+}
+for(const [id,names] of Object.entries(seasonFiveCostumeNames)){
+  const existing=costumeDefinitions[id]??[null];
+  costumeDefinitions[id]=existing.concat(names);
+}
+// Story text edits from the Database page, applied to every story table the game reads.
+const storyDatasets={seasonStories,campaignScenes,ifritStoryStages,ifritStageDialogue,zigStages,campaignStageNotes,
+  characterStories,zigCharacterStories,guestStoryStakes,guestArrivals,characterEpilogues,characterEpilogueTitles,
+  crossoverPrologueTitles,storyEncounters,stageRivalLines,storyVoices,fighterDialogue,drawDialogue,namedMatchups,
+  factionMatchups,finalBossLines,ifritStoryOpening,ifritStoryEnding,roster};
+applyStoryEdits(storyDatasets);
+for(const [season,entries] of Object.entries(storyEncounters)){
+  encounterLines[season]=new Map(entries.map(([a,b,ai,bi,ae,be])=>[
+    [a,b].sort().join('/'),{[a]:{intro:ai,after:ae},[b]:{intro:bi,after:be}}
+  ]));
 }
 const storyLength=10;
 const storyBosses={
@@ -1403,8 +1455,13 @@ const storyBosses={
   3:[{level:4,id:'roj-demon',hp:114},{level:9,id:'azazel',hp:124}],
   4:[{level:4,id:'shtrgoi',hp:112},{level:9,id:'vankov',hp:118}]
 };
+customSeasonBosses(storyBosses);
 const koTicks=76;
 let campaign=null;
+function storyCandidates(season,level,playerId,useEdits=true) {
+  const edits=useEdits?storyRouteEdits[season]:null;
+  return edits?.[playerId]?.[level]??edits?.['*']?.[level]??storyStageOpponents[season][level];
+}
 function buildStoryCampaign(season,player) {
   const bosses=storyBosses[season];
   const stages=season===3?ifritStoryStages:season===4?zigStages:campaignScenes[season];
@@ -1420,7 +1477,7 @@ function buildStoryCampaign(season,player) {
   function choose(level) {
     if(level===storyLength) return true;
     if(bosses.some(boss=>boss.level===level)) return choose(level+1);
-    const candidates=storyStageOpponents[season][level];
+    const candidates=storyCandidates(season,level,roster[player].id,useEdits).filter(id=>byId.has(id));
     const first=Math.floor(Math.random()*candidates.length);
     const persona=season===4&&zigStages[level].persona;
     for(let i=0;i<candidates.length;i++){
@@ -1434,7 +1491,12 @@ function buildStoryCampaign(season,player) {
     }
     return false;
   }
-  if(!choose(0)) throw new Error('No valid story route for Season '+season);
+  let useEdits=true;
+  if(!choose(0)){
+    // Database route edits that cannot form a full route fall back to the built-in pools.
+    useEdits=false;used.clear();bosses.forEach(({id})=>used.add(id));
+    if(!choose(0)) throw new Error('No valid story route for Season '+season);
+  }
   return {level:0,player,route,arenas,season,bosses};
 }
 
@@ -1469,7 +1531,7 @@ function showStoryPage(chapter) {
   const stageTitle=zig?.title??campaignScenes[season][level][1];
   const epilogue=finale?fighterEpilogue(fighter,season,ending):null;
   const passages=stage?[zig?.passage??campaignStageNotes[season][level],storyMatchContext().premise].filter(Boolean):
-    finale?epilogue.paragraphs:zig?[personal.stake,...opening]:[personal.stake,opening[1]];
+    finale?epilogue.paragraphs:season>=4?[personal.stake,...opening]:[personal.stake,opening[1]];
   $('storyTitle').textContent=stage?stageTitle:epilogue?.title??personal.title;
   $('storyChapter').textContent=stage?'Season '+season+' · Stage '+(level+1)+' of '+storyLength:
     'Season '+season+' · '+fighterDisplayName(fighter)+(finale?' · Epilogue':' · Prologue');
@@ -1548,8 +1610,8 @@ function freshMatch() {
   const difficulty=story?Math.min(2,base+Math.floor(storyLevel/4)):base;
   const tag=gameMode==='tag';
   const indices=story?[campaign.player,campaign.route[storyLevel]]:matchPicks.slice(0,2);
-  const stage=story?campaign.arenas[storyLevel]:null;
-  const rounds=indices[1]==='tyrone'||(story&&campaign.season===4&&storyLevel===storyLength-1)?2:prefs.rounds;
+  const stage=story?campaign.arenas[storyLevel]:chosenArena;
+  const rounds=indices[1]==='tyrone'||(story&&[4,5].includes(campaign.season)&&storyLevel===storyLength-1)?2:prefs.rounds;
   const lineups=indices.map((index,seat)=>tag?[index,matchPicks[seat+2]]:[index]);
   if(pendingBattle) return;
   if(!story) matchCostumes=resolveMatchCostumes(matchPicks,cpuSeats);
@@ -1579,7 +1641,7 @@ function freshMatch() {
   });
 }
 function beginRound() {
-  if(match.storyLevel===null){
+  if(match.stage==null){
     const options=normalArenas.filter(i=>i!==lastStage);
     match.stage=options[Math.floor(Math.random()*options.length)];
   }
@@ -1608,7 +1670,7 @@ function beginRound() {
   }));
   if(match.round===1) showMatchup(opening);
   else if(match.round===2){
-    const transformations=fighters.filter(fighter=>fighter.demon||fighter.ascended||fighter.giant||fighter.awakened);
+    const transformations=fighters.filter(fighter=>fighter.demon||fighter.ascended||fighter.giant||fighter.awakened||fighter.fury);
     const intro=transformations.reduceRight((next,fighter)=>()=>startBossTransformation(fighter,next),opening);
     intro();
   }
@@ -1618,10 +1680,10 @@ function startBossTransformation(boss,onDone){
   const scene=$('bossScene');
   const quote=$('bossSceneLine');
   const lines=finalBossLines[boss.id];
-  $('bossSceneName').textContent=fighterDisplayName(boss);
   const opponent=fighters[1-(boss.seat??1)];
   quote.textContent='“'+(lines[opponent?.id]??lines.default)+'”';
   quote.setAttribute('aria-hidden',!reducedMotion.matches);
+  $('bossSceneName').textContent=boss.fury?'Geronimo · Fury':fighterDisplayName(boss);
   scene.hidden=false;
   interlude={
     duration:reducedMotion.matches?1850:3300,elapsed:0,boss,revealed:reducedMotion.matches,
@@ -1631,8 +1693,8 @@ function startBossTransformation(boss,onDone){
 }
 function createFighter(index,seat,costume=0){
   const bossTyrone=index==='tyrone';
-  const arcadeTyrone=gameMode==='arcade'&&roster[index]?.id==='tyrone';
-  const demon=(bossTyrone||arcadeTyrone)&&match?.round>=2;
+  // Only the story boss Tyrone starts later rounds as a demon; a playable Tyrone must use his morph super.
+  const demon=bossTyrone&&match?.round>=2;
   const entry=index==='semmenelin'?dragonBoss:bossTyrone?(demon?tyroneDemon:tyroneBoss):roster[index];
   const campaignBoss=seat===1&&match?.storyLevel!=null?campaign?.bosses.find(boss=>boss.level===match.storyLevel&&boss.id===entry.id):null;
   const ascended=campaignBoss?.id==='enigma'&&entry.id==='enigma'&&match.round>=2;
@@ -1640,12 +1702,13 @@ function createFighter(index,seat,costume=0){
   const zigStage=seat===1&&campaign?.season===4&&match?.storyLevel!=null?zigStages[match.storyLevel]:null;
   const persona=zigStage?.opponent===entry.id?zigStage.persona:null;
   const awakened=campaignBoss?.id==='azazel'&&entry.id==='azazel'&&match.round>=2;
+  const fury=campaignBoss?.id==='geronimo'&&match.round>=2;
   const maxHp=(campaignBoss?.hp??entry.maxHp??100)+(awakened?8:giant&&entry.id==='vankov'?8:0);
   const formStats=giant?(entry.id==='vankov'?{speed:2.4,power:1.23,reach:162}:{speed:2.55,power:1.28,reach:164}):
-    awakened?{speed:3.05,power:1.29,reach:163}:{};
+    awakened?{speed:3.05,power:1.29,reach:163}:fury?{speed:3.78,power:1.16,reach:138}:{};
   return {...entry,...formStats,name:persona?.name??entry.name,accent:persona?.accent??entry.accent,
-    index,seat,costume,demon,ascended,giant,awakened,storyName:persona?.name,storyAccent:persona?.accent,x:seat?693:267,y:floor,face:seat?-1:1,vx:0,vy:0,dashTicks:0,dashDirection:0,
-    maxHp,hp:maxHp,skill:godMode&&seat===0?maxSkill:0,stun:0,guard:false,blockUntil:0,move:null,walkDistance:0,cpuGuard:0,element:0,beastUntil:0,jumpStartedAt:null,combo:null};
+    index,seat,costume,demon,ascended,giant,awakened,fury,storyName:persona?.name,storyAccent:persona?.accent,x:seat?693:267,y:floor,face:seat?-1:1,vx:0,vy:0,dashTicks:0,dashDirection:0,
+    maxHp,hp:maxHp,skill:godMode&&seat===0?maxSkill:fury?maxSkill*.5:0,stun:0,guard:false,blockUntil:0,move:null,walkDistance:0,cpuGuard:0,element:0,beastUntil:0,jumpStartedAt:null,combo:null};
 }
 function refreshMatchFighters(){
   const [first,second]=fighters;
@@ -1665,13 +1728,20 @@ function livingPartner(seat){
 $('fight').onclick=startGame;
 function showMatchup(onDone){
   fighters.forEach((fighter,seat)=>{
-    const {sprite}=fighterArtwork(fighter), card=$('portrait'+seat), pen=card.getContext('2d');
-    const height=Math.min(296,316*sprite.h/sprite.w)*portraitScale(fighter.id);
+    const card=$('portrait'+seat), pen=card.getContext('2d');
+    const partner=match.tag?match.teams[seat].find(member=>member!==fighter):null;
+    const paintFace=(member,offset,scale)=>{
+      const {sprite}=fighterArtwork(member);
+      const height=Math.min(296,316*sprite.h/sprite.w)*portraitScale(member.id)*scale;
+      pen.save();pen.translate(card.width/2+(seat?-offset:offset),card.height);
+      pen.scale(seat?-1:1,1);
+      paintSprite(pen,sprite,0,0,height);
+      pen.restore();
+    };
     pen.clearRect(0,0,card.width,card.height);
-    pen.save();pen.translate(card.width/2,card.height);
-    pen.scale(seat?-1:1,1);
-    paintSprite(pen,sprite,0,0,height);
-    pen.restore();
+    // Tag teams show both faces: the partner behind, the lead in front.
+    if(partner){paintFace(partner,-78,.8);paintFace(fighter,42,.9);}
+    else paintFace(fighter,0,1);
     $('matchupName'+seat).textContent=match.teams[seat].map(fighterDisplayName).join(' & ');
   });
   $('matchup').hidden=false;
@@ -1922,15 +1992,24 @@ function cpuInput(f,enemy) {
   };
 }
 const tyroneMorph={name:'Demon Morph',wind:13,beats:[],morph:true};
+function isMorphSuper(f,slot){return slot!==3&&Boolean(fighterSuper(f,slot)?.morph||(f.id==='bennedic'&&slot===1))}
+function morphKey(f){return f.seat+':'+f.index}
 const teamSuper={name:'Tag Team Super',wind:17,range:265,targeted:true,effect:'team',
   beats:[{at:17,damage:26},{at:31,damage:28}],recovery:23};
 function fighterSuper(fighter,slot=1) {
   if(slot===3) return teamSuper;
   if(fighter.id==='vankov'&&fighter.giant) return vankovMegaSkills[slot-1];
+  if(fighter.fury) return geronimoFurySkills[slot-1];
   if(slot===2) return secondSupers[fighter.id];
   if(fighter.id==='tyrone'&&fighter.index!=='tyrone') return tyroneMorph;
   return signatureSupers[fighter.id];
 }
+const geronimoFurySkills=[
+  {name:'Parahuman Fury',wind:16,range:270,targeted:true,effect:'rift',magic:true,
+    beats:[{at:16,damage:12},{at:23,damage:14},{at:31,damage:22}],recovery:23},
+  {name:'Antares Reborn',wind:19,range:500,effect:'rift',magic:true,
+    beats:[{at:19,damage:16,shot:'ice',speed:14},{at:28,damage:16,shot:'rune',speed:16},{at:37,damage:18,shot:'dragonfire',speed:16}],recovery:26}
+];
 function superMoveName(fighter,slot=1) {
   return fighterSuper(fighter,slot)?.name||(fighter.id==='miguel'?'Ranger Strike':'Super '+slot);
 }
@@ -1955,6 +2034,7 @@ function startMove(f,type,slot=1,partner=null) {
     if(signature?.morph||(f.id==='bennedic'&&slot===1)) Object.assign(f.move,{morph:true,live:1,rest:10});
     if(!hasGodMode(f)) f.skill=0;
     f.superCall={text:superMoveName(f,slot)+'!',until:tick+66};
+    voiceSuper(f,superMoveName(f,slot),slot);
     const look=superLook(f,slot);
     superEffects.push({kind:'cast',fighter:f,slot,style:look.style,color:look.color,when:tick,duration:Math.max(22,f.move.wind+5)});
   }
@@ -1963,6 +2043,7 @@ function startMove(f,type,slot=1,partner=null) {
     f.move.castColor=f.alternate?mirrorAccent:(f.move.shot?.colors?.[f.element%f.move.shot.colors.length]??f.move.shot?.color??f.accent);
   }
   startAttackSound(f,f.move);
+  if(type!=='super') voiceAttack(f,f.move);
 }
 function awardSkill(f,amount) { f.skill=Math.min(maxSkill,f.skill+amount); }
 function blocksFrom(defender,sourceX,attacker) {
@@ -2007,6 +2088,7 @@ function damage(attacker,defender,amount,sourceX,type,{projectile=false}={}) {
   if(!blocked&&defender.y>=floor) spawnDust(defender.x,floor,push,type==='super'?9:4);
   if(type==='super'&&!blocked) screenFlash=6;
   sfx(hitSound(attacker,defender,type,{blocked,projectile,amount}));
+  if(!blocked&&amount>0&&defender.hp>0) voicePain(defender,amount,type);
   shake=blocked?2.5:type==='super'?14:amount>=10?8:5;
 }
 function applyProjectileHit(shot,enemy,fromX) {
@@ -2032,7 +2114,9 @@ function moveFighter(f,input,enemy) {
   if(!f.move) f.face=f.x<=enemy.x?1:-1;
   if(f.stun>0) f.stun--;
   const partner=match?.tag&&input.teamSuper?livingPartner(f.seat):null;
-  const superSlot=f.skill===maxSkill?(partner?3:input.super2?2:input.super?1:0):0;
+  let superSlot=f.skill===maxSkill?(partner?3:input.super2?2:input.super?1:0):0;
+  // A morph super works once per match: after transforming, the chord falls back to normal attacks.
+  if(superSlot&&isMorphSuper(f,superSlot)&&match?.morphUsed?.has(morphKey(f))) superSlot=0;
   const chordAttacks=superSlot===3?['lp','lk']:superSlot===2?['mp','mk']:['hp','hk'];
   // Allow the second key of a super chord to arrive during the first strike's startup.
   if(superSlot&&f.move&&chordAttacks.includes(f.move.type)&&f.move.t<f.move.wind) {
@@ -2103,6 +2187,7 @@ function advanceMove(f,enemy) {
   move.t++;
   if(move.morph&&move.t===move.wind){
     f.beastUntil=tick+300;
+    if(match) (match.morphUsed??=new Set()).add(morphKey(f));
     emitSignature(f,f,superLook(f,move.slot),30);
     burst(f.x,f.y-100,f.accent);
     shake=8;
@@ -2201,7 +2286,7 @@ function announceRound(winner) {
   const banner=$('roundAnnouncement');
   banner.textContent=winner<0?'Round Draw':fighterDisplayName(fighters[winner])+' Wins!';
   banner.hidden=false;
-  announce(winner<0?'Draw!':fighterDisplayName(fighters[winner])+' wins!',{rate:.9,pitch:.6});
+  announce(winner<0?'Draw!':fighterDisplayName(fighters[winner])+' wins!',{rate:1.1,pitch:1.5});
   interlude={duration:1900,elapsed:0,onDone:()=>{
     banner.hidden=true;
     if(match.round<match.total){ match.round++; beginRound(); }
@@ -2261,6 +2346,7 @@ function startKnockout(f,opponent) {
   const fallDirection=room<height? -direction:direction;
   const end=Math.max(8,Math.min(battleWidth-8,f.x+direction*300));
   f.knockout={x:f.x,y:f.y,end,fallDirection,progress:0,form:battleForm(f),sprite,height};
+  voiceKO(f);
   f.move=null;
   f.guard=false;
 }
@@ -2385,15 +2471,16 @@ const headCenters={
   bryan:.55,jonneil:.56,ranelle:.51,yokan:.54,dice:.50,roj:.54,hope:.53,miguel:.64,bennedic:.62,
   fallan:.44,lynne:.46,clephus:.59,karl:.66,farrol:.57,mohammad:.46,denni:.56,
   chastity:.52,alberto:.48,aljo:.52,robin:.47,carlson:.53,fred:.52,ivanov:.48,honey:.48,
-  lovejoy:.49,asmodeus:.66,gensys:.55,enigma:.69,tyrone:.66,pandemic:.55
+  lovejoy:.49,precious:.65,shtrgoi:.64,asmodeus:.66,gensys:.55,enigma:.69,tyrone:.66,pandemic:.55
 };
 function paintHead(pen,sprite,id) {
   const size=Math.min(sprite.w,sprite.h*.26);
   const offset=Math.max(0,Math.min(sprite.w-size,sprite.w*(headCenters[id]??.5)-size*.5));
-  const top=({dice:.075,asmodeus:.035,tyrone:.025,juster:.075,jester:.09,berico:.035,oliquino:.035}[id]??0)*sprite.h;
+  const top=({dice:.075,asmodeus:.035,tyrone:.025,juster:.075,jester:.09,berico:.035,oliquino:.035,precious:.02}[id]??0)*sprite.h;
   pen.drawImage(sprite.image,sprite.x+offset,sprite.y+top,size,size,0,0,96,96);
 }
 function paintSprite(pen,sprite,cx,feet,height) {
+  if(celRecorder&&pen===ctx) celsDrawn.push({sprite,cx,feet,height,matrix:ctx.getTransform(),filter:ctx.filter!=='none'?ctx.filter:null});
   const width=height*sprite.w/sprite.h;
   pen.drawImage(sprite.image,sprite.x,sprite.y,sprite.w,sprite.h,cx-width/2,feet-height,width,height);
 }
@@ -2564,6 +2651,8 @@ function drawGunnerEquipment(f,gear,sprite,height,animation) {
   ctx.restore();
 }
 function fighterArtwork(f){
+  const fury=f.fury&&actionSprite('idle/geronimo-fury',f.alternate);
+  if(fury) return {sprite:fury,height:f.artHeight??215};
   const outfit=fighterOutfitFrame(f,'idle');
   if(outfit) return {sprite:outfit,height:f.artHeight??206};
   const dragon=f.id==='semmenelin', beast=f.beastUntil>tick;
@@ -2603,6 +2692,8 @@ function paintGroundedFighter(f,standing,height,animate=true) {
     return;
   }
   const pose=actionFootPose(f,height,{sprite:body,phase:direction,scale:body.poseScale??(costume?1:.96)});
+  // Each step rises a little at the passing point and settles on contact.
+  if(direction!=='idle'&&!reducedMotion.matches) pose.feet-=Math.abs(Math.sin(f.walkDistance/walkCycle*Math.PI*2))*2.6;
   if(costume&&!stride&&direction!=='idle'&&!reducedMotion.matches){
     paintOutfitStride(body,pose,direction==='walk-front'?1:-1);
   }else paintSprite(ctx,body,pose.x,pose.feet,pose.height);
@@ -2658,6 +2749,46 @@ function drawTeamSupport(fighter) {
   ctx.restore();
 }
 function drawFighter(f) {
+  const filter=customCostumeFilter(f), scale=costumeScale(f);
+  drawPoseBlend(f);
+  celRecorder=f;celsDrawn=[];
+  ctx.save();
+  if(filter) ctx.filter=filter;
+  if(scale!==1){ctx.translate(f.x,f.y);ctx.scale(scale,scale);ctx.translate(-f.x,-f.y);}
+  drawFighterBody(f);
+  ctx.restore();
+  celRecorder=null;
+  rememberPose(f,celsDrawn[0]);
+}
+// In-between frames: when a fighter switches to a different drawing, the previous drawing fades
+// out over a few frames underneath the new one, so pose changes read as motion instead of a cut.
+let celRecorder=null, celsDrawn=[];
+const poseBlendTicks=3;
+function rememberPose(f,cel) {
+  if(!cel){f.lastCel=null;return;}
+  const last=f.lastCel;
+  if(last&&last.sprite!==cel.sprite&&tick-last.tick<=2&&!f.knockout) f.poseBlend={...last,until:tick+poseBlendTicks};
+  f.lastCel={...cel,tick};
+}
+// Wind-up and recovery of an attack: fighters without a drawn side-view idle hold their guard
+// stance between attack drawings instead of flashing the front-facing standing portrait.
+function moveRestPose(f) {
+  const form=battleForm(f);
+  if(fighterOutfitFrame(f,'idle',form)||actionFrames.has('idle/'+form)) return null;
+  return actionSprite('guard/'+form,f.alternate)??null;
+}
+function drawPoseBlend(f) {
+  const blend=f.poseBlend;
+  if(!blend||tick>=blend.until||reducedMotion.matches||f.knockout) return;
+  ctx.save();
+  ctx.setTransform(blend.matrix);
+  ctx.globalAlpha=.55*(blend.until-tick)/poseBlendTicks;
+  if(blend.filter) ctx.filter=blend.filter;
+  const {sprite,cx,feet,height}=blend, width=height*sprite.w/sprite.h;
+  ctx.drawImage(sprite.image,sprite.x,sprite.y,sprite.w,sprite.h,cx-width/2,feet-height,width,height);
+  ctx.restore();
+}
+function drawFighterBody(f) {
   ctx.fillStyle='#04050a91';
   const dragon=f.id==='semmenelin';
   const {sprite,height}=fighterArtwork(f);
@@ -2701,7 +2832,9 @@ function drawFighter(f) {
   const guard=guardArtwork(f,height);
   const action=activeActionSprite(f);
   const punch=action?null:punchCel(f,gear);
-  const reactionRole=f.stun?'hit':'jump';
+  const restPose=!action&&!punch&&f.move?moveRestPose(f):null;
+  // Rising and falling use different poses when the fighter has a falling pose.
+  const reactionRole=f.stun?'hit':f.vy>2&&(newOutfit?fighterOutfitFrame(f,'fall'):actionFrames.has('fall/'+battleForm(f)))?'fall':'jump';
   const reaction=(f.stun||f.y<floor)?
     newOutfit?fighterOutfitFrame(f,reactionRole):actionSprite(reactionRole+'/'+battleForm(f),f.alternate):null;
   const attacking=f.move&&f.move.t>=f.move.wind&&f.move.t<f.move.wind+f.move.live;
@@ -2724,6 +2857,9 @@ function drawFighter(f) {
     } else paintGroundedFighter(f,sprite,height,false);
   } else if(punch&&!stance){
     drawPunchCel(f,sprite,height,punch);
+  } else if(restPose&&!stance&&!reaction){
+    const position=actionFootPose(f,height,{sprite:restPose,phase:'guard',scale:restPose.poseScale??guardPoseScale(battleForm(f))});
+    paintSprite(ctx,restPose,position.x,position.feet,position.height);
   } else if(reaction&&!stance){
     const position=actionFootPose(f,height,{phase:'reaction',sprite:reaction});
     paintSprite(ctx,reaction,position.x,position.feet,position.height);
@@ -2975,15 +3111,15 @@ function drawBossTransformation(scene) {
   const reveal=motion?progress>=.46:true;
   const after=Math.max(0,(progress-.46)/.54);
   const {boss}=scene;
-  const {sprite}=fighterArtwork(reveal?boss:{...boss,demon:false,ascended:false,giant:false,awakened:false});
+  const {sprite}=fighterArtwork(reveal?boss:{...boss,demon:false,ascended:false,giant:false,awakened:false,fury:false});
   const glow=ctx.createRadialGradient(480,245,25,480,245,363);
-  glow.addColorStop(0,boss.demon||boss.awakened?'#80253b':'#3b2686');
+  glow.addColorStop(0,boss.fury?'#8b3b1e':boss.demon||boss.awakened?'#80253b':'#3b2686');
   glow.addColorStop(1,'#090611ee');
   ctx.fillStyle=glow;
   ctx.fillRect(0,0,960,540);
   ctx.save();
   ctx.translate(480,257);
-  ctx.strokeStyle=boss.demon||boss.awakened?'#fa7551':'#9dcaff';
+  ctx.strokeStyle=boss.fury?'#ffbb64':boss.demon||boss.awakened?'#fa7551':'#9dcaff';
   ctx.lineWidth=2;
   for(let i=0;i<4;i++){
     const width=91+i*34+(motion?progress*65:0);
@@ -3082,7 +3218,9 @@ function frame(now) {
   previous=now;
   if(screen==='storyPage'&&storyAdvanceAt&&now>=storyAdvanceAt) freshMatch();
   if(screen==='battle'&&$('result').hidden) {
-    if(dialogue){
+    if(arcadePaused){
+      // Paused: hold the fight, keep drawing.
+    } else if(dialogue){
       advanceDialogue(elapsed);
     } else if(interlude){
       advanceInterlude(elapsed);
@@ -3101,4 +3239,6 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 </script>
+<script src="assets/select-flow.js?rev=flow5"></script>
+<script src="assets/arcade-input.js?rev=arcade9"></script>
 </html>

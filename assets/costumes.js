@@ -56,7 +56,7 @@ const costumeFrames=new Map();
 const costumeLoads=new Map();
 const loadedCostumeSheets=new Map();
 const costumeSheetsByOutfit=new Map();
-for(const sheet of costumeSheets){
+for(const sheet of [...costumeSheets,...seasonFiveCostumeArt]){
   for(const [key] of sheet[1]){
     const outfit=key.slice(0,key.lastIndexOf('/'));
     if(!costumeSheetsByOutfit.has(outfit)) costumeSheetsByOutfit.set(outfit,new Set());
@@ -87,7 +87,12 @@ function outfitFrame(id,slot,pose) {
   return costumeFrames.get(id+'/'+slot+'/'+pose);
 }
 function fighterOutfitFrame(fighter,pose,form=battleForm(fighter)) {
-  return form===fighter.id?outfitFrame(fighter.id,fighter.costume??0,pose):null;
+  if(form!==fighter.id) return null;
+  const slot=fighter.costume??0, frame=outfitFrame(fighter.id,slot,pose);
+  if(frame||slot!==0||!outfitFrame(fighter.id,0,'idle')) return frame;
+  // Fighters drawn only in outfit sheets: a drawing uploaded in the Database fills a pose the sheet lacks.
+  const uploaded=actionFrames.get(pose+'/'+fighter.id);
+  return uploaded?.uploaded?uploaded:undefined;
 }
 function ensureOutfitArt(id,slot) {
   const sheets=costumeSheetsByOutfit.get(id+'/'+slot);
@@ -104,7 +109,9 @@ function prepareOutfitSheet([file,frames]) {
   if(!costumeLoads.has(file)){
     const pending=loadImage('assets/costumes/'+file).then(image=>{
       for(const [frame,x,y,w,h,groundOffset,groundLift=0,poseScale] of frames){
-        costumeFrames.set(frame,{image,x,y,w,h,groundOffset,groundLift,poseScale});
+        // Pose sizes saved in the Database page override the sheet's own size.
+        const savedScale=typeof fighterLookEdits!=='undefined'?fighterLookEdits[frame.split('/')[0]]?.poseScales?.[frame]:undefined;
+        costumeFrames.set(frame,{image,x,y,w,h,groundOffset,groundLift,poseScale:savedScale??(typeof poseCorrections!=='undefined'?poseCorrections[frame]:undefined)??poseScale});
       }
       loadedCostumeSheets.set(file,frames);
       if(loadedCostumeSheets.size>12){

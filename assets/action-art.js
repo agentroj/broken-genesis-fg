@@ -124,8 +124,15 @@ function locomotionCel(fighter) {
   if(fighter.dashTicks>0) return 'walk-front';
   if(!fighter.walkDistance) return 'idle';
   const phase=Math.floor(fighter.walkDistance/walkCycle*4);
-  if(phase%2!==0) return 'idle';
   const forward=fighter.vx*fighter.face>=0;
+  // Fighters without a drawn side-view idle alternate their two stride drawings instead of
+  // flashing the front-facing standing portrait between steps.
+  const form=battleForm(fighter);
+  const outfit=fighterOutfitFrame(fighter,'idle',form);
+  // A drawn in-between step (walk-pass) makes a four-drawing walk: front, pass, back, pass.
+  if(phase%2!==0&&(outfit?fighterOutfitFrame(fighter,'walk-pass',form):actionFrames.has('walk-pass/'+form))) return 'walk-pass';
+  if(!actionFrames.has('idle/'+form)&&!outfit) return (phase<2)===forward?'walk-front':'walk-back';
+  if(phase%2!==0) return 'idle';
   return (phase===0)===forward?'walk-front':'walk-back';
 }
 
@@ -141,8 +148,10 @@ function releaseArtwork(fighter) {
   const outfit=fighterOutfitFrame(fighter,'idle',form);
   const costumeRelease=shotShape(fighter.move)&&fighter.move.type==='super'?
     fighterOutfitFrame(fighter,'super',form):fighterOutfitFrame(fighter,'release',form);
+  const drawnSuper=(fighter.custom||fighter.fury)&&fighter.move.type==='super'?
+    actionSprite('super/'+form,fighter.alternate):null;
   const sprite=outfit?(costumeRelease??fighterOutfitFrame(fighter,'strike',form)):
-    actionSprite('release/'+id,fighter.alternate);
+    (drawnSuper??actionSprite('release/'+id,fighter.alternate));
   return sprite?{id,sprite}:null;
 }
 
@@ -189,16 +198,27 @@ function weaponAttackArtwork(fighter,move) {
 function activeActionSprite(fighter) {
   const move=fighter.move;
   if(!move) return null;
-  if(fighterOutfitFrame(fighter,'idle')) return drawnCostumeAction(fighter);
+  const form=battleForm(fighter);
+  const outfit=fighterOutfitFrame(fighter,'idle',form);
+  if(move.animation==='cast'&&move.t<Math.ceil(move.wind*.6)){
+    const sprite=outfit?fighterOutfitFrame(fighter,'cast',form):actionSprite('cast/'+form,fighter.alternate);
+    if(sprite) return {phase:'cast',sprite,scale:sprite.poseScale};
+  }
+  if(outfit) return drawnCostumeAction(fighter);
   if(move.kick) return kickArtwork(fighter,move);
   const release=releaseArtwork(fighter);
   if(release&&move.t>=Math.floor(move.wind*.46)&&move.t<move.wind+move.live+Math.ceil(move.rest*.52)){
     const follow=move.t>=move.wind&&actionSprite('follow/'+release.id,fighter.alternate);
     return {...release,sprite:follow||release.sprite,phase:'release',role:follow?'follow':'release'};
   }
+  // A super drawing uploaded in the Database plays for the whole super (strike fighters below
+  // already use theirs).
+  if(move.type==='super'&&actionFrames.get('super/'+form)?.uploaded&&!actionFrames.has('strike/'+form)){
+    const sprite=actionSprite('super/'+form,fighter.alternate);
+    return {phase:'strike',sprite,scale:sprite.poseScale};
+  }
   const weapon=weaponAttackArtwork(fighter,move);
   if(weapon) return weapon;
-  const form=battleForm(fighter);
   if(actionFrames.has('strike/'+form)&&(weaponAttacks.has(move.type)||move.type==='super'||move.type==='throw')){
     const beat=move.signature?.beats.findLast(beat=>beat.at<=move.t)?.at;
     const contact=move.t>=(beat??move.wind)&&move.t<(beat??move.wind)+(move.signature?7:move.live+2);

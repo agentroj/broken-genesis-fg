@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Tuner</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d14;--panel:#161a26;--edge:#2c3245;--text:#f3ecdf;--dim:#a59d90;--gold:#ffd27d;--ok:#4be096;--warn:#ffb347}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif;height:100vh;display:grid;grid-template-columns:230px 1fr}
+aside{border-right:1px solid var(--edge);overflow:auto;padding:12px}
+aside h1{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:4px 4px 10px}
+aside button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;color:var(--text);border:1px solid transparent;border-radius:6px;padding:6px 9px;cursor:pointer;font:inherit}
+aside button:hover{border-color:var(--edge)}
+aside button[aria-current=true]{background:var(--panel);border-color:var(--gold)}
+aside .tag{color:var(--dim);font-size:12px}
+aside .tag.saved{color:var(--ok)}
+main{overflow:auto;padding:20px clamp(16px,3vw,40px)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between}
+header h2{margin:0;font-size:28px}
+.sub{color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button.chip,select,.act{font:inherit;color:var(--text);background:#232839;border:1px solid var(--edge);border-radius:6px;padding:6px 10px;cursor:pointer}
+button.chip[aria-pressed=true]{border-color:var(--gold);background:#2d2a24}
+.act.primary{background:var(--gold);color:#201406;border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 18px;margin-top:6px}
+.ctl{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl label output{font-weight:400;color:var(--gold);font-variant-numeric:tabular-nums}
+.ctl p{margin:2px 0 6px;color:var(--dim);font-size:12px}
+.ctl input[type=range]{width:100%}
+.section{margin-top:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.status{min-height:1.4em;color:var(--dim);margin-top:8px}
+.status.ok{color:var(--ok)} .status.warn{color:var(--warn)}
+kbd{border:1px solid var(--edge);border-radius:4px;padding:0 5px;background:var(--panel)}
+.act.primary kbd{background:#0000001f;border-color:#00000040;color:#201406}
+</style>
+<aside><h1>Voice tuner</h1><div id="list"></div></aside>
+<main>
+  <header>
+    <div><h2 id="name"></h2><div class="sub" id="meta"></div></div>
+    <div class="row" style="margin:0">
+      <button class="act" id="original">▶ Original take</button>
+      <button class="act primary" id="play">▶ Play tuned <kbd>Space</kbd></button>
+    </div>
+  </header>
+  <div class="section">Line</div>
+  <div class="row" id="lines"></div>
+  <div class="section">Compare with another fighter (same line)</div>
+  <div class="row"><select id="compare"></select><button class="act" id="playCompare">▶ Play them</button></div>
+  <div class="section">Presets</div>
+  <div class="row" id="presets"></div>
+  <div class="section">Voice</div>
+  <div class="grid" id="voice"></div>
+  <div class="section">Tone and character</div>
+  <div class="grid" id="colour"></div>
+  <div class="row" style="margin-top:18px">
+    <button class="act primary" id="saveBuild">Save and build into game</button>
+    <button class="act" id="save">Save only</button>
+    <button class="act" id="reset">Back to automatic</button>
+    <button class="act" id="buildAll">Build all fighters</button>
+  </div>
+  <div class="status" id="status"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const controls={
+  voice:[
+    ['pitch','Pitch','How high or low the voice is, in semitones.',-12,12,.5,' st'],
+    ['size','Voice size','Body size. Negative = bigger, chestier person; positive = smaller, younger.',-6,6,.5,''],
+    ['speed','Speed','Pace of delivery without changing pitch.',.7,1.3,.01,'×'],
+    ['dereverb','Echo removal','How hard to strip the room echo. Too high can sound watery.',0,1,.05,''],
+  ],
+  colour:[
+    ['bass','Bass / chest','Warmth around 200 Hz.',-8,8,.5,' dB'],
+    ['presence','Presence','Bite and clarity around 3 kHz.',-8,8,.5,' dB'],
+    ['brightness','Brightness','Treble tilt above 1 kHz.',-6,6,.5,' dB/oct'],
+    ['texture','Texture','Extra character colour.'],
+    ['grit','Grit','Rough, distorted edge.',0,1,.05,''],
+    ['robot','Robot','Metallic ring modulation.',0,1,.05,''],
+    ['tremble','Tremble','Shaky, aged voice.',0,.25,.01,''],
+    ['level','Loudness','Relative loudness in game.',-6,6,.5,' dB'],
+  ]
+};
+let data, index=0, line='super-1', settings={}, audio=null, dirty=false, previewTimer=null;
+async function load(){
+  data=await (await fetch('/fighters')).json();
+  renderList();select(0);
+}
+function renderList(){
+  $('list').replaceChildren(...data.fighters.map((f,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<span></span><span class="tag"></span>';
+    b.firstChild.textContent=f.name;
+    b.lastChild.textContent=f.saved?'tuned':'auto';
+    b.lastChild.className='tag'+(f.saved?' saved':'');
+    b.setAttribute('aria-current',i===index);
+    b.onclick=()=>select(i);
+    return b;
+  }));
+  $('compare').replaceChildren(...data.fighters.filter((_,i)=>i!==index).map(f=>{
+    const o=document.createElement('option');o.value=f.id;o.textContent=f.name;return o;}));
+}
+function fighter(){return data.fighters[index];}
+function select(i){
+  index=i;const f=fighter();
+  settings={...data.defaults,...f.settings};dirty=false;
+  $('name').textContent=f.name;
+  $('meta').textContent=f.kind+' · recorded at about '+f.measured+' Hz';
+  $('lines').replaceChildren(...f.lines.map(key=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=key;
+    b.setAttribute('aria-pressed',key===line);
+    b.onclick=()=>{line=key;[...$('lines').children].forEach(c=>c.setAttribute('aria-pressed',c===b));play();};
+    return b;
+  }));
+  $('presets').replaceChildren(...Object.keys(data.presets).map(name=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=name;
+    b.onclick=()=>{Object.assign(settings,data.presets[name]);renderControls();changed();};
+    return b;
+  }));
+  renderList();renderControls();status('');
+}
+function renderControls(){
+  for(const [group,list] of Object.entries(controls)){
+    $(group).replaceChildren(...list.map(([key,label,help,min,max,step,unit])=>{
+      const box=document.createElement('div');box.className='ctl';
+      if(key==='texture'){
+        box.innerHTML='<label></label><p></p><select></select>';
+        box.querySelector('label').textContent=label;box.querySelector('p').textContent=help;
+        const sel=box.querySelector('select');
+        sel.append(...data.textures.map(t=>{const o=document.createElement('option');o.value=o.textContent=t;return o;}));
+        sel.value=settings.texture;
+        sel.onchange=()=>{settings.texture=sel.value;changed();};
+        return box;
+      }
+      box.innerHTML='<label><span></span><output></output></label><p></p><input type="range">';
+      box.querySelector('span').textContent=label;box.querySelector('p').textContent=help;
+      const input=box.querySelector('input'), out=box.querySelector('output');
+      Object.assign(input,{min,max,step,value:settings[key]});
+      const show=()=>out.textContent=(+settings[key]).toFixed(step<.1?2:1)+unit;show();
+      input.oninput=()=>{settings[key]=+input.value;show();};
+      input.onchange=()=>changed();
+      return box;
+    }));
+  }
+}
+function changed(){dirty=true;status('Unsaved changes',true);clearTimeout(previewTimer);previewTimer=setTimeout(play,150);}
+function status(text,warn=false,ok=false){$('status').textContent=text;$('status').className='status'+(warn?' warn':ok?' ok':'');}
+async function preview(id,s){
+  const response=await fetch('/preview',{method:'POST',body:JSON.stringify({fighter:id,line,settings:s})});
+  if(!response.ok){const e=await response.json().catch(()=>({}));status(e.error??'No take for this line',true);return null;}
+  return URL.createObjectURL(await response.blob());
+}
+function playUrl(url){if(!url) return;audio?.pause();audio=new Audio(url);audio.play();}
+async function play(){playUrl(await preview(fighter().id,settings));}
+$('play').onclick=play;
+$('original').onclick=()=>playUrl('recordings/'+fighter().id+'/'+line+'.wav?'+Date.now());
+$('playCompare').onclick=async()=>{const other=data.fighters.find(f=>f.id===$('compare').value);playUrl(await preview(other.id,other.settings));};
+async function saveSettings(){
+  await fetch('/tuning',{method:'POST',body:JSON.stringify({fighter:fighter().id,settings})});
+  const f=fighter();f.settings={...settings};f.saved=true;dirty=false;renderList();
+}
+$('save').onclick=async()=>{await saveSettings();status('Saved. Build to hear it in the game.',false,true);};
+$('saveBuild').onclick=async()=>{
+  await saveSettings();status('Building '+fighter().name+'…');
+  await fetch('/build',{method:'POST',body:JSON.stringify({fighter:fighter().id})});
+  status('Saved and built. Reload the game to hear '+fighter().name+'.',false,true);
+};
+$('reset').onclick=async()=>{
+  await fetch('/tuning',{method:'POST',body:JSON.stringify({fighter:fighter().id,reset:true})});
+  const id=fighter().id;data=await (await fetch('/fighters')).json();select(data.fighters.findIndex(f=>f.id===id));
+  status('Back to automatic settings (not built yet).',true);
+};
+$('buildAll').onclick=async()=>{
+  status('Building all fighters… this takes about half a minute.');
+  await fetch('/build',{method:'POST',body:'{}'});
+  status('All fighters built. Reload the game to hear them.',false,true);
+};
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'&&e.target.tagName!=='SELECT'){e.preventDefault();play();}});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+load();
+</script>
+</html>

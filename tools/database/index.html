@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broken Genesis Database</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d14;--panel:#161a26;--panel2:#1d2232;--edge:#2c3245;--text:#f3ecdf;--dim:#a59d90;--gold:#ffd27d;--ok:#4be096;--warn:#ffb347;--bad:#ff6b5e}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr}
+button,select,input,textarea{font:inherit;color:inherit}
+nav{display:flex;align-items:center;gap:4px;padding:8px 14px;border-bottom:1px solid var(--edge);background:#0f121b;flex-wrap:wrap}
+nav b{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-right:12px}
+nav button{background:none;border:1px solid transparent;border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--dim)}
+nav button[aria-selected=true]{color:var(--text);border-color:var(--gold);background:var(--panel)}
+nav button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-left:6px;vertical-align:middle}
+nav .loading{margin-left:auto;color:var(--dim);font-size:12px}
+.view{display:none;min-height:0;overflow:hidden}
+.view.on{display:grid}
+.split{grid-template-columns:250px 1fr}
+.side{border-right:1px solid var(--edge);overflow:auto;padding:10px}
+.side input[type=search]{width:100%;margin-bottom:8px}
+.side button{display:flex;justify-content:space-between;gap:6px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:5px 8px;cursor:pointer}
+.side button:hover{border-color:var(--edge)}
+.side button[aria-current=true]{background:var(--panel);border-color:var(--gold)}
+.side button.make{border-color:var(--edge);background:#232839;margin-bottom:6px;justify-content:center}
+.side .tag{color:var(--dim);font-size:12px}
+.side h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:12px 6px 4px}
+.pane{display:grid;grid-template-rows:1fr auto;min-height:0}
+.main{overflow:auto;padding:18px clamp(14px,3vw,36px)}
+.main h2{margin:0 0 4px;font-size:24px}
+.sub{color:var(--dim);margin-bottom:12px}
+.savebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px clamp(14px,3vw,36px);border-top:1px solid var(--edge);background:#0f121b}
+.savebar .count{color:var(--dim);margin-right:auto}
+.savebar .count.dirty{color:var(--warn)}
+input[type=search],input[type=text],input[type=number],select,textarea{background:var(--panel2);border:1px solid var(--edge);border-radius:6px;padding:6px 8px}
+.act{background:#232839;border:1px solid var(--edge);border-radius:6px;padding:6px 11px;cursor:pointer}
+.act.primary{background:var(--gold);color:#201406;border-color:var(--gold);font-weight:700}
+.act.danger{border-color:#7a3a35;color:#ffb3ab}
+.act.small{padding:2px 8px;font-size:12px}
+.act:disabled{opacity:.45;cursor:default}
+.act[aria-pressed=true]{background:var(--gold);color:#201406;border-color:var(--gold);font-weight:700}
+.ctl .own{color:var(--gold);font-size:11px;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.status{min-height:1.4em;color:var(--dim)}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+.changed{border-color:var(--warn)!important}
+/* story tree */
+details{border:1px solid var(--edge);border-radius:8px;background:var(--panel);margin:8px 0}
+summary{cursor:pointer;padding:8px 12px;font-weight:600;display:flex;gap:8px;align-items:center}
+summary .count{color:var(--dim);font-weight:400;font-size:12px}
+summary .tools{margin-left:auto;display:flex;gap:6px}
+.node{padding:4px 12px 8px}
+.group{border-left:2px solid var(--edge);margin:6px 0 6px 2px;padding-left:10px}
+.group>.head{display:flex;gap:8px;align-items:center;color:var(--dim);font-size:12px;margin:4px 0}
+.group>.head b{color:var(--text);font-weight:600}
+.leaf{display:grid;grid-template-columns:minmax(70px,140px) 1fr auto;gap:8px;align-items:start;margin:4px 0}
+.leaf label{color:var(--dim);font-size:12px;padding-top:7px;overflow-wrap:anywhere}
+.leaf textarea{width:100%;resize:vertical;min-height:34px;line-height:1.45}
+.leaf select{max-width:260px}
+/* controls */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px}
+.ctl{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 12px}
+.ctl>label{display:flex;justify-content:space-between;font-weight:600;gap:8px}
+.ctl output{font-weight:400;color:var(--gold);font-variant-numeric:tabular-nums}
+.ctl p{margin:2px 0 6px;color:var(--dim);font-size:12px}
+.ctl input[type=range],.ctl select,.ctl input[type=text],.ctl textarea,.ctl input[type=number]{width:100%}
+.ctl textarea{resize:vertical;min-height:60px}
+.ctl.wide{grid-column:1/-1}
+.section{margin:22px 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
+.section .act{text-transform:none;letter-spacing:0}
+/* sprites */
+.stage{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;padding:16px;border-radius:10px;border:1px solid var(--edge);
+  background:repeating-conic-gradient(#1a1e2b 0 25%,#141824 0 50%) 0 0/20px 20px}
+.stage figure{margin:0;text-align:center}
+.stage canvas,.stage img{display:block}
+.stage figcaption{font-size:11px;color:var(--dim);margin-top:4px}
+.frames{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+.frames figure{margin:0;text-align:center}
+.frames figcaption{font-size:10px;color:var(--dim)}
+.hueband{height:14px;border-radius:7px;background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,#f0f,red);position:relative;margin:6px 0}
+.hueband i{position:absolute;top:-3px;bottom:-3px;border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 1px #000}
+input[type=color]{width:52px;height:30px;border:1px solid var(--edge);border-radius:6px;background:none;padding:0}
+.costume{display:grid;grid-template-columns:110px 1fr 1fr 1fr 1fr auto;gap:8px;align-items:end;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:8px;margin:6px 0}
+.costume canvas{display:block;max-width:104px;height:auto;margin:0 auto}
+.costume label{font-size:11px;color:var(--dim);display:block}
+.costume input{width:100%}
+.drawn-costumes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:8px}
+.drawn-costume{display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:8px;font:inherit;cursor:pointer}
+.drawn-costume[aria-pressed=true]{border-color:var(--gold)}
+.drawn-costume canvas{width:auto;height:84px;max-width:100%;object-fit:contain}
+.drawn-costume span{font-size:12px;text-align:center}
+.lines{display:grid;gap:6px}
+.lines div{display:grid;grid-template-columns:1fr auto;gap:6px}
+.lines input{width:100%}
+/* tables */
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--edge);vertical-align:middle}
+th{color:var(--dim);font-weight:600;font-size:12px}
+td input{width:100%;min-width:120px}
+/* battle */
+.level{display:grid;grid-template-columns:90px 230px 1fr;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--edge);border-radius:8px;background:var(--panel);margin:6px 0}
+.level.boss{opacity:.75;background:#1a1620}
+.level h4{margin:0;font-size:15px}
+.stagecard{border:1px solid var(--edge);border-radius:10px;background:var(--panel);padding:12px;margin:10px 0}
+.stagecard h4{margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.stagecard .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.pair{display:grid;grid-template-columns:1fr;gap:4px}
+.pair input{width:100%}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;margin-top:6px}
+.level small{color:var(--dim);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#262c3e;border:1px solid var(--edge);border-radius:14px;padding:2px 4px 2px 10px}
+.chip button{background:none;border:0;cursor:pointer;color:var(--dim);padding:0 4px}
+.source{font-size:11px;color:var(--dim)}
+.source.mine{color:var(--gold)}
+/* maps */
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.map{background:var(--panel);border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+.map img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:zoom-in;background:#000}
+.map div{padding:8px 10px}
+.map input{width:100%}
+.map small{color:var(--dim);display:block;margin-top:4px}
+dialog{border:1px solid var(--edge);background:var(--bg);color:var(--text);padding:0;border-radius:10px;max-width:96vw}
+dialog img{display:block;max-width:94vw;max-height:84vh}
+dialog p{margin:8px 12px}
+dialog form{padding:16px;display:grid;gap:10px;min-width:320px}
+dialog form h3{margin:0}
+#gameView iframe{width:100%;height:100%;border:0;background:#000}
+@media(max-width:760px){.split{grid-template-columns:1fr;grid-template-rows:200px 1fr}.side{border-right:0;border-bottom:1px solid var(--edge)}.level{grid-template-columns:1fr}.costume{grid-template-columns:1fr 1fr}}
+</style>
+<nav role="tablist">
+  <b>Database</b>
+  <button data-view="stories" aria-selected="true">Stories</button>
+  <button data-view="seasons">Seasons</button>
+  <button data-view="characters">Characters</button>
+  <button data-view="voices">Voices</button>
+  <button data-view="skills">Skill names</button>
+  <button data-view="battle">Battle</button>
+  <button data-view="maps">Maps</button>
+  <button data-view="game">Play game</button>
+  <span class="loading" id="loading">Loading the game data…</span>
+</nav>
+
+<section class="view split on" id="storiesView">
+  <div class="side"><input type="search" id="storySearch" placeholder="Search all story text"><div id="storyList"></div></div>
+  <div class="pane">
+    <div class="main"><h2 id="storyTitle"></h2><div class="sub" id="storySub"></div><div class="row" id="storyTop"></div><div id="storyFields"></div></div>
+    <div class="savebar"><span class="count" id="storyCount">No unsaved changes</span><button class="act" id="storyDiscard">Discard</button><button class="act primary" id="storySave">Save</button></div>
+  </div>
+</section>
+
+<section class="view split" id="seasonsView">
+  <div class="side">
+    <button class="make" id="newSeason">+ New season</button>
+    <button class="make" id="randomSeason">🎲 Generate random season</button>
+    <div id="seasonList"></div>
+  </div>
+  <div class="pane">
+    <div class="main" id="seasonMain"></div>
+    <div class="savebar">
+      <span class="count" id="seasonCount">No unsaved changes</span>
+      <button class="act danger" id="seasonDelete" hidden>Delete season</button>
+      <button class="act" id="seasonDiscard">Discard</button>
+      <button class="act primary" id="seasonSave">Save</button>
+    </div>
+  </div>
+</section>
+
+<section class="view split" id="charactersView">
+  <div class="side">
+    <button class="make" id="newCharacter">+ New character</button>
+    <button class="make" id="randomCharacter">🎲 Generate random character</button>
+    <div id="draftList"></div>
+    <input type="search" id="characterSearch" placeholder="Filter characters">
+    <div id="characterList"></div>
+  </div>
+  <div class="pane">
+    <div class="main" id="characterMain"></div>
+    <div class="savebar">
+      <span class="count" id="characterCount">No unsaved changes</span>
+      <button class="act danger" id="characterDelete" hidden>Delete character</button>
+      <button class="act" id="characterDraft">Save as draft</button>
+      <button class="act" id="characterDiscard">Discard</button>
+      <button class="act primary" id="characterSave">Save</button>
+    </div>
+  </div>
+</section>
+
+<section class="view split" id="voicesView">
+  <div class="side"><div id="voiceList"></div></div>
+  <div class="pane">
+    <div class="main">
+      <h2 id="voiceName"></h2><div class="sub" id="voiceSub"></div>
+      <div class="row" id="voiceLines">
+        <button class="act" data-line="all">All lines</button>
+        <button class="act" data-line="attack">▶ Attack</button>
+        <button class="act" data-line="pain">▶ Pain</button>
+        <button class="act" data-line="ko">▶ KO</button>
+        <button class="act" data-line="super">▶ Super shout</button>
+      </div>
+      <div class="sub" id="voiceLineHelp"></div>
+      <div class="row"><span class="sub" style="margin:0">Compare with</span><select id="voiceCompare"></select><button class="act" id="voiceCompareAttack">▶ Their attack</button><button class="act" id="voiceComparePain">▶ Their pain</button></div>
+      <div id="superPanel"></div>
+      <div class="section">Voice</div><div class="grid" id="voiceControls"></div>
+    </div>
+    <div class="savebar"><span class="count" id="voiceCount">No unsaved changes</span><button class="act" id="voiceReset">Back to automatic</button><button class="act" id="voiceDiscard">Discard</button><button class="act primary" id="voiceSave">Save</button></div>
+  </div>
+</section>
+
+<section class="view" id="skillsView"><div class="pane">
+  <div class="main">
+    <h2>Skill names</h2><div class="sub">Change names here, then press Save. Fighters shout their super names in battle.</div>
+    <input type="search" id="skillSearch" placeholder="Filter fighters or skills" style="width:min(360px,100%)">
+    <table><thead><tr><th>Fighter</th><th>Super 1</th><th>Super 2</th><th>Projectile</th></tr></thead><tbody id="skillRows"></tbody></table>
+    <div class="section">Special skills</div>
+    <table><tbody id="specialRows"></tbody></table>
+  </div>
+  <div class="savebar"><span class="count" id="skillCount">No unsaved changes</span><button class="act" id="skillDiscard">Discard</button><button class="act primary" id="skillSave">Save</button></div>
+</div></section>
+
+<section class="view" id="battleView"><div class="pane">
+  <div class="main">
+    <h2>Battle</h2>
+    <div class="sub">Pick who you can meet at each story level. The game picks one enemy from each list. Levels 5 and 10 (and Season 2's level 9) are fixed boss fights. If your lists can't make a full route, for example the same lone enemy on two levels, the game uses the built-in lists instead.</div>
+    <div class="row">
+      <label>Season <select id="battleSeason"></select></label>
+      <label>Story of <select id="battleFighter"></select></label>
+      <span class="source" id="battleNote"></span>
+    </div>
+    <div id="battleLevels"></div>
+  </div>
+  <div class="savebar"><span class="count" id="battleCount">No unsaved changes</span><button class="act" id="battleReset">Back to default for this story</button><button class="act" id="battleDiscard">Discard</button><button class="act primary" id="battleSave">Save</button></div>
+</div></section>
+
+<section class="view" id="mapsView"><div class="pane">
+  <div class="main">
+    <h2>Maps</h2><div class="sub">Click a picture to see it full size. Rename a map, then press Save.</div>
+    <div class="maps" id="mapGrid"></div>
+  </div>
+  <div class="savebar"><span class="count" id="mapCount">No unsaved changes</span><button class="act" id="mapDiscard">Discard</button><button class="act primary" id="mapSave">Save</button></div>
+</div></section>
+
+<section class="view" id="gameView"><iframe id="game" src="/index.html" allow="autoplay" title="Broken Genesis"></iframe></section>
+
+<dialog id="lightbox"><img alt=""><p></p></dialog>
+<dialog id="ask"><form method="dialog"><h3></h3><div class="body"></div><div class="row"><button class="act" value="cancel">Cancel</button><button class="act primary" value="ok">OK</button></div></form></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const frame=$('game');
+let G=null;
+const game=expr=>G.eval(expr);
+const el=(tag,{dataset,...props}={},...kids)=>{const n=Object.assign(document.createElement(tag),props);if(dataset) Object.assign(n.dataset,dataset);n.append(...kids.filter(k=>k!==null&&k!==undefined&&k!==false));return n;};
+const clone=v=>JSON.parse(JSON.stringify(v));
+const pick=list=>list[Math.floor(Math.random()*list.length)];
+const sample=(list,n)=>[...list].sort(()=>Math.random()-.5).slice(0,n);
+const rand=(a,b)=>a+Math.random()*(b-a);
+const round=(v,d=2)=>Math.round(v*10**d)/10**d;
+const isTechnical=v=>/^(#[0-9a-f]{3,8}|[a-z0-9]+(-[a-z0-9]+)*)$/.test(v);
+
+// ---------- tabs and unsaved state ----------
+const dirty={};
+function setDirty(view,count,label){
+  dirty[view]=count;
+  const node=$(label);
+  if(node){node.textContent=count?count+' unsaved change'+(count>1?'s':''):'No unsaved changes';node.className='count'+(count?' dirty':'');}
+  const tab=document.querySelector(`nav button[data-view=${view}]`);
+  tab.querySelector('.dot')?.remove();
+  if(count) tab.append(el('span',{className:'dot'}));
+}
+function flash(label,text,kind){const node=$(label);node.textContent=text;node.className='count '+(kind==='ok'?'ok':kind==='bad'?'bad':'dirty');}
+function showView(name){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===name));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===name+'View'));
+  history.replaceState(null,'','#'+name+(name==='characters'&&character?'/'+character.id:name==='seasons'&&season?'/'+season.number:''));
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+addEventListener('beforeunload',e=>{if(!reloading&&Object.values(dirty).some(Boolean)){e.preventDefault();e.returnValue='';}});
+let reloading=false;
+function reloadTo(hash){reloading=true;location.hash=hash;location.reload();}
+
+async function post(url,body){
+  const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:typeof body==='string'||body instanceof Blob?body:JSON.stringify(body)});
+  return {status:response.status,data:await response.json().catch(()=>({}))};
+}
+// Change a text literal in the source. Returns true when saved.
+async function replaceText(old,value){
+  let {status,data}=await post('/api/replace',{old,new:value});
+  if(status===409){
+    if(!confirm(`“${old}” appears in ${data.count} places (${data.files.join(', ')}). Change all of them?`)) return false;
+    ({status,data}=await post('/api/replace',{old,new:value,all:true}));
+  }
+  if(status!==200) throw new Error(data.error??'Could not save “'+old+'”.');
+  return true;
+}
+// Small modal form. fields: [{key,label,type:'text'|'select',options,value}] -> values or null
+function ask(title,fields){
+  const d=$('ask');d.querySelector('h3').textContent=title;
+  const inputs=fields.map(f=>{
+    const input=f.type==='select'?el('select',{},...f.options.map(([v,t])=>el('option',{value:v,textContent:t}))):el('input',{type:'text',value:f.value??''});
+    if(f.value!==undefined) input.value=f.value;
+    return [f.key,input,el('label',{style:'display:grid;gap:4px'},el('span',{className:'sub',style:'margin:0',textContent:f.label}),input)];
+  });
+  d.querySelector('.body').replaceChildren(...inputs.map(i=>i[2]));
+  d.showModal();
+  return new Promise(resolve=>{d.onclose=()=>resolve(d.returnValue==='ok'?Object.fromEntries(inputs.map(([k,i])=>[k,i.value])):null);});
+}
+
+// ---------- shared game data ----------
+let fighters=[], fighterIds=new Set(), arenaIds=new Set(), effects=[], shapes=[];
+const fighterName=id=>fighters.find(f=>f.id===id)?.name??id;
+const fighterOptions=(exclude=[])=>fighters.filter(f=>!exclude.includes(f.id)).map(f=>[f.id,f.name]);
+
+// =====================================================================
+// STORIES — create, update and delete, saved as ordered story edits
+// =====================================================================
+const storyLabels={seasonStories:'Season summaries',ifritStoryOpening:'Season 3 opening',ifritStoryEnding:'Season 3 ending',
+  campaignScenes:'Season 1–2 stages',ifritStoryStages:'Season 3 stages',ifritStageDialogue:'Season 3 stage dialogue',zigStages:'Season 4 stages',campaignStageNotes:'Stage notes',
+  characterStories:'Fighter stories',zigCharacterStories:'Season 4 fighter stories',guestStoryStakes:'Guest stakes',guestArrivals:'Guest arrivals',
+  characterEpilogues:'Epilogues',characterEpilogueTitles:'Epilogue titles',crossoverPrologueTitles:'Crossover prologue titles',
+  storyEncounters:'Encounter conversations',stageRivalLines:'Stage rival lines',storyVoices:'Story mode one-liners',fighterDialogue:'Intro, win and loss lines',drawDialogue:'Draw lines',
+  namedMatchups:'Special matchups',factionMatchups:'Faction matchups',finalBossLines:'Final boss lines',roster:'Fighter profiles'};
+const storyGroups=[
+  ['Seasons',['seasonStories','ifritStoryOpening','ifritStoryEnding']],
+  ['Campaign stages',['campaignScenes','ifritStoryStages','ifritStageDialogue','zigStages','campaignStageNotes']],
+  ['Characters',['characterStories','zigCharacterStories','guestStoryStakes','guestArrivals','roster']],
+  ['Endings',['characterEpilogues','characterEpilogueTitles','crossoverPrologueTitles']],
+  ['Encounters',['storyEncounters','stageRivalLines','storyVoices']],
+  ['Fight lines',['fighterDialogue','drawDialogue']],
+  ['Matchups',['namedMatchups','factionMatchups','finalBossLines']]
+];
+const seasonKeyed=new Set(['seasonStories','campaignScenes','storyEncounters','campaignStageNotes','guestStoryStakes','guestArrivals','characterEpilogues','characterEpilogueTitles','crossoverPrologueTitles','stageRivalLines']);
+const rosterFields=new Set(['name','style','desc','faction','biography']);
+let pendingStory=[], storyData=null, currentStory='seasonStories';
+const datasets=()=>storyData;
+function nodeAt(data,path){let node=storyData[data];for(const step of path) node=step!==null&&typeof step==='object'?node.get(step.map):node[step];return node;}
+const isMap=v=>v instanceof G.Map;
+function stepLabel(step,parent){
+  if(step!==null&&typeof step==='object') return step.map.split('/').map(fighterName).join(' & ');
+  if(typeof step==='number') return '#'+(step+1);
+  if(fighterIds.has(step)) return fighterName(step);
+  return step;
+}
+function recordStory(edit){
+  game('applyStoryEdit')(storyData,clone(edit));
+  const same=pendingStory.findIndex(p=>p.op==='set'&&edit.op==='set'&&p.data===edit.data&&JSON.stringify(p.path)===JSON.stringify(edit.path)&&JSON.stringify(p.key)===JSON.stringify(edit.key));
+  if(same>=0) pendingStory[same]=edit; else pendingStory.push(edit);
+  setDirty('stories',pendingStory.length,'storyCount');
+}
+// A blank copy of an item, keeping ids so the new item has the same shape.
+function blank(value){
+  if(typeof value==='string') return isTechnical(value)?value:'';
+  if(Array.isArray(value)) return value.map(blank);
+  if(isMap(value)) return new G.Map();
+  if(value&&typeof value==='object') return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,blank(v)]));
+  return value;
+}
+function plain(value){ // iframe value -> JSON-safe value for the edit list
+  if(isMap(value)) return Object.fromEntries(value);
+  return clone(value);
+}
+async function addItem(data,path,container,rerender){
+  let key, value;
+  if(data==='namedMatchups'&&path.length===0){
+    const r=await ask('New special matchup',[{key:'a',label:'First fighter',type:'select',options:fighterOptions()},{key:'b',label:'Second fighter',type:'select',options:fighterOptions(),value:fighters[1].id}]);
+    if(!r||r.a===r.b) return;
+    key={map:[r.a,r.b].sort().join('/')};
+    value={[r.a]:{intro:'',win:'',loss:''},[r.b]:{intro:'',win:'',loss:''}};
+  }else if(Array.isArray(container)){
+    value=container.length?blank(container.at(-1)):'';
+  }else{
+    const keys=isMap(container)?[...container.keys()]:Object.keys(container);
+    const sample=isMap(container)?container.values().next().value:container[keys.at(-1)];
+    const byFighter=keys.length&&keys.filter(k=>fighterIds.has(k)).length>=keys.length/2;
+    const numeric=keys.length&&keys.every(k=>/^\d+$/.test(k));
+    let name;
+    if(byFighter){const r=await ask('Add for which fighter?',[{key:'k',label:'Fighter',type:'select',options:fighterOptions(keys)}]);name=r?.k;}
+    else if(numeric) name=String(Math.max(...keys.map(Number))+1);
+    else{const r=await ask('Name of the new entry',[{key:'k',label:'Key',value:keys.includes('default')?'':'new-entry'}]);name=r?.k?.trim();}
+    if(!name) return;
+    if(keys.includes(name)&&!confirm('“'+name+'” already exists. Replace it?')) return;
+    key=isMap(container)?{map:name}:name;
+    value=sample===undefined?'':blank(sample);
+  }
+  recordStory({data,path,key,op:'add',value:plain(value)});
+  rerender();
+}
+function deleteItem(data,path,key,label,rerender){
+  if(!confirm('Delete '+label+'?')) return;
+  recordStory({data,path,key,op:'delete'});
+  rerender();
+}
+// Render any story value as editable fields. path is the container path, key the item key.
+function renderValue(data,path,key,value,label,rerender,depth=0){
+  if(typeof value==='string'){
+    const container=nodeAt(data,path);
+    if(fighterIds.has(value)||value===''&&false){
+      const sel=el('select',{},...fighterOptions().map(([v,t])=>el('option',{value:v,textContent:t})));sel.value=value;
+      sel.onchange=()=>recordStory({data,path,key,op:'set',value:sel.value});
+      return el('div',{className:'leaf'},el('label',{textContent:label}),sel,deleteButton());
+    }
+    if(arenaIds.has(value)){
+      const sel=el('select',{},...game('arenaCatalog').map(([v,t])=>el('option',{value:v,textContent:t})));sel.value=value;
+      sel.onchange=()=>recordStory({data,path,key,op:'set',value:sel.value});
+      return el('div',{className:'leaf'},el('label',{textContent:label}),sel,el('span'));
+    }
+    if(isTechnical(value)) return null;
+    const area=el('textarea',{value,rows:Math.min(8,Math.max(1,Math.ceil(value.length/100)))});
+    const original=value;
+    area.oninput=()=>area.classList.toggle('changed',area.value!==original);
+    area.onchange=()=>recordStory({data,path,key,op:'set',value:area.value});
+    return el('div',{className:'leaf'},el('label',{textContent:label}),area,deleteButton());
+    function deleteButton(){
+      return Array.isArray(container)||(container&&typeof container==='object'&&!(depth===0))?
+        el('button',{className:'act small',title:'Delete',textContent:'✕',onclick:()=>deleteItem(data,path,key,'“'+label+'”',rerender)}):el('span');
+    }
+  }
+  if(value===null||typeof value!=='object') return null;
+  const childPath=key===undefined?path:[...path,key];
+  const entries=isMap(value)?[...value].map(([k,v])=>[{map:k},v]):Array.isArray(value)?value.map((v,i)=>[i,v]):Object.entries(value);
+  const kids=entries.map(([k,v])=>renderValue(data,childPath,k,v,stepLabel(k),rerender,depth+1)).filter(Boolean);
+  const tools=el('span',{style:'display:flex;gap:6px'},
+    el('button',{className:'act small',textContent:'+ Add',onclick:()=>addItem(data,childPath,value,rerender)}),
+    depth>0?el('button',{className:'act small',textContent:'Delete',onclick:()=>deleteItem(data,path,key,label,rerender)}):null);
+  if(depth===0) return el('div',{},el('div',{className:'row',style:'justify-content:flex-end;margin:4px 0'},tools),...kids);
+  return el('div',{className:'group'},el('div',{className:'head'},el('b',{textContent:label}),tools),...kids);
+}
+function buildStoryList(){
+  const list=$('storyList');list.replaceChildren();
+  for(const [group,names] of storyGroups){
+    list.append(el('h3',{textContent:group}));
+    for(const name of names){
+      if(!storyData[name]) continue;
+      list.append(el('button',{dataset:{name},onclick:()=>{$('storySearch').value='';showStory(name);}},el('span',{textContent:storyLabels[name]??name})));
+    }
+  }
+}
+function sectionLabel(name,key){
+  if(seasonKeyed.has(name)&&/^\d+$/.test(key)) return 'Season '+key;
+  if(name==='roster') return fighters[key]?.name??key;
+  if(name==='ifritStoryStages'||name==='zigStages'){const s=storyData[name][key];return 'Level '+(+key+1)+(s?.title?' · '+s.title:'');}
+  if(name==='campaignScenes') return 'Season '+key;
+  return stepLabel(isNaN(key)?key:+key);
+}
+function showStory(name){
+  currentStory=name;
+  [...$('storyList').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current',b.dataset.name===name));
+  const root=storyData[name];
+  $('storyTitle').textContent=storyLabels[name]??name;
+  $('storySub').textContent='Edit text, add or delete items, then press Save. Lines you add are used by the game like the built-in ones.';
+  const rerender=()=>showStory(name);
+  const top=$('storyTop');top.replaceChildren();
+  if(typeof root==='object'&&!Array.isArray(root)||Array.isArray(root)&&name!=='roster')
+    top.append(el('button',{className:'act',textContent:name==='namedMatchups'?'+ New matchup':Array.isArray(root)?'+ Add item':'+ Add entry',onclick:()=>addItem(name,[],root,rerender)}));
+  const entries=isMap(root)?[...root].map(([k,v])=>[{map:k},v]):Array.isArray(root)?root.map((v,i)=>[i,v]):Object.entries(root);
+  const open=entries.length<=6;
+  $('storyFields').replaceChildren(...entries.map(([key,value])=>{
+    const label=typeof key==='object'?stepLabel(key):sectionLabel(name,String(key));
+    const box=el('details',{open},el('summary',{},label,
+      name==='roster'?null:el('span',{className:'tools'},el('button',{className:'act small',textContent:'Delete',onclick:e=>{e.preventDefault();deleteItem(name,[],key,label,rerender);}}))));
+    const fill=()=>{if(box.dataset.built) return;box.dataset.built=1;
+      const body=typeof value==='object'&&value!==null?renderValue(name,[],key,value,label,rerender,0):renderValue(name,[],key,value,label,rerender,1);
+      if(body) box.append(el('div',{className:'node'},body));};
+    if(open) fill();
+    box.addEventListener('toggle',()=>box.open&&fill());
+    return box;
+  }));
+}
+// Search across every table; results are flat editable lines.
+function collect(name,value,path,key,label,out){
+  if(typeof value==='string'){if(!isTechnical(value)) out.push({name,path,key,value,label});return;}
+  if(!value||typeof value!=='object') return;
+  const childPath=key===undefined?path:[...path,key];
+  const entries=isMap(value)?[...value].map(([k,v])=>[{map:k},v]):Array.isArray(value)?value.map((v,i)=>[i,v]):Object.entries(value);
+  for(const [k,v] of entries) collect(name,v,childPath,k,label+' › '+(name==='roster'&&childPath.length===0?fighters[k]?.name:stepLabel(k)),out);
+}
+function searchStories(query){
+  const needle=query.toLowerCase(), hits=[];
+  for(const [,names] of storyGroups) for(const name of names) if(storyData[name]) collect(name,storyData[name],[],undefined,storyLabels[name],hits);
+  const found=hits.filter(h=>h.value.toLowerCase().includes(needle)).slice(0,300);
+  $('storyTitle').textContent='Search: “'+query+'”';
+  $('storySub').textContent=found.length+(found.length===300?'+':'')+' matching lines';
+  $('storyTop').replaceChildren();
+  [...$('storyList').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-current',false));
+  $('storyFields').replaceChildren(...found.map(h=>renderValue(h.name,h.path,h.key,h.value,h.label,()=>searchStories(query),1)));
+}
+let searchTimer;
+$('storySearch').oninput=e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{const q=e.target.value.trim();q.length>=2?searchStories(q):showStory(currentStory);},250);};
+$('storySave').onclick=async()=>{
+  document.activeElement?.blur?.();
+  await new Promise(r=>setTimeout(r));
+  if(!pendingStory.length) return flash('storyCount','Nothing to save.');
+  const {status,data}=await post('/api/story-edits',{edits:pendingStory});
+  if(status!==200) return flash('storyCount',data.error??'Could not save.','bad');
+  pendingStory=[];setDirty('stories',0,'storyCount');
+  flash('storyCount','Saved '+data.saved+' change'+(data.saved>1?'s':'')+'. The game uses them from its next load.','ok');
+};
+$('storyDiscard').onclick=()=>{if(pendingStory.length&&confirm('Discard '+pendingStory.length+' unsaved story changes?')) reloadTo('#stories');};
+
+// =====================================================================
+// CHARACTERS
+// =====================================================================
+let character=null, loaded=null, drafts=[], builtInTints={}, compareWith='', selectedPose=null, poseTimer;
+// The size a pose is drawn at in battle, as a share of the fighter's height.
+const poseFallback={lk:.86,mk:.93,hk:.98,idle:.96,'walk-front':.96,'walk-back':.96,lp:.94,mp:.94,hp:.94,release:.95,cast:.95};
+function poseSize(c,item){
+  if(c.poseScales?.[item.ref]!==undefined) return c.poseScales[item.ref];
+  const sprite=item.sprite;
+  if(sprite?.poseScale!==undefined) return sprite.poseScale;
+  if(item.kind==='costume') return item.pose==='idle'?1:.92;
+  const form=c.custom?(c.art??c.id):c.id;
+  return item.pose==='guard'?game('guardPoseScale')(form):game('poseHeightScale')(form,item.pose,poseFallback[item.pose]??1);
+}
+// Every pose a character can show for one outfit: [{ref,pose,sprite,kind}]
+// kind: action (pose set), costume (costume sheet), upload (your PNG) or auto (animated from the standing art).
+const poseOrder=['idle','walk-front','walk-pass','walk-back','guard','jump','fall','hit','lk','mk','hk','kick','strike','low','heavy','release','cast','super','win','loss'];
+const sortPoses=list=>list.sort((a,b)=>(poseOrder.indexOf(a.pose)+99)%999-(poseOrder.indexOf(b.pose)+99)%999);
+function outfitPoses(id,slot){
+  const names=new Set();
+  for(const [,frames] of game('costumeSheetsByOutfit').get(id+'/'+slot)??[]) for(const [key] of frames) if(key.startsWith(id+'/'+slot+'/')) names.add(key.split('/')[2]);
+  return [...names];
+}
+function posesOf(c,slot=c.outfit??0){
+  if(c.custom&&c.art) return sortPoses(actionFramesOf({custom:true,art:c.art}).map(([pose,sprite])=>({ref:'a:'+pose,pose,sprite,kind:'action'})));
+  if(c.custom&&slot>0&&game('costumeSheetsByOutfit').has(c.id+'/'+slot))
+    return game('customPoseNames').map(pose=>{
+      const sprite=game('outfitFrame')(c.id,slot,pose);
+      return {ref:'c:'+slot+':'+pose,pose,sprite,kind:sprite?'costume':'missing'};
+    });
+  if(c.custom) return game('customPoseNames').map(pose=>{
+    const sprite=c.poseUploads?.[pose]?.sprite??(c.poses?.includes(pose)&&!c.poseRemovals?.includes(pose)?game('actionFrames').get(pose+'/'+c.id):null);
+    return {ref:'a:'+pose,pose,sprite,kind:sprite?'upload':'auto'};
+  });
+  const own=slot===0?actionFramesOf(c):[];
+  // Uploaded drawings alone don't make a fighter's own pose set (outfit-sheet fighters can have them too).
+  if(own.some(([,sprite])=>!sprite.uploaded)){
+    // Every drawing slot, including the ones with no drawing yet, so real art can be uploaded.
+    const drawn=new Map(own);
+    return sortPoses([...new Set([...game('poseArtNames'),...drawn.keys()])].map(pose=>{
+      const pending=c.artUploads?.[pose]?.sprite, sprite=pending??drawn.get(pose)??null;
+      const kind=pending?'upload':!sprite?'missing':sprite.uploaded?(c.artRemovals?.includes(pose)?'removed':'upload'):sprite.generated?'generated':'action';
+      return {ref:'a:'+pose,pose,sprite,kind};
+    }));
+  }
+  const drawnPoses=outfitPoses(c.id,slot);
+  const items=drawnPoses.map(pose=>({ref:'c:'+slot+':'+pose,pose,sprite:game('outfitFrame')(c.id,slot,pose),kind:'costume'}));
+  // Fighters drawn only in outfit sheets: empty slots for the poses the default outfit lacks.
+  if(slot===0&&c.artUploads&&drawnPoses.includes('idle'))
+    for(const pose of game('poseArtNames').filter(p=>!drawnPoses.includes(p))){
+      const pending=c.artUploads[pose]?.sprite, saved=game('actionFrames').get(pose+'/'+c.id), sprite=pending??(saved?.uploaded?saved:null);
+      items.push({ref:'a:'+pose,pose,sprite,kind:pending?'upload':!sprite?'missing':c.artRemovals?.includes(pose)?'removed':'upload'});
+    }
+  return sortPoses(items);
+}
+// What to draw for each pose slot (also in tools/art-brief/README.md).
+const poseBriefs={
+  idle:'Side view standing at rest, relaxed fighting stance, weight on both feet.',
+  'walk-front':'Mid-stride walking forward: front leg reaching ahead, back heel lifting.',
+  'walk-pass':'Optional in-between step: legs passing each other, body at its highest.',
+  'walk-back':'Mid-stride walking backward: back leg reaching behind, guard kept up.',
+  guard:'Blocking: arms or weapon raised in front of the body, knees bent, braced.',
+  jump:'Rising jump: knees tucked up, arms gathered, feet off the ground.',
+  fall:'Coming down from a jump: legs extending toward the floor, arms out for balance.',
+  hit:'Taking a hit: head and chest snapped back, one arm flung out, off balance.',
+  lk:'Light kick: quick low kick at shin height, supporting leg straight.',
+  mk:'Medium kick: kick at waist height, body turned side-on.',
+  hk:'Heavy kick: high kick at head height, full extension, body leaning back.',
+  low:'Low attack: crouched strike close to the floor (weapon, hand or sweep).',
+  strike:'Light or medium hand attack at full reach (punch, slash or staff).',
+  heavy:'Heavy hand attack: wide powerful swing or punch, weight fully forward.',
+  release:'Throwing or casting their projectile: arm extended at the moment of release.',
+  super:'Super move: the most dramatic pose of their signature attack.',
+  win:'Victory pose after winning a round.',
+  loss:'Defeated pose: kneeling or slumped, exhausted.'
+};
+function refToKey(ref,id){const [kind,a,b]=ref.split(':');return kind==='a'?a+'/'+id:id+'/'+a+'/'+b;}
+function keyToRef(key){const parts=key.split('/');return parts.length===3?'c:'+parts[1]+':'+parts[2]:'a:'+parts[0];}
+const previewScale=300/220; // preview pixels per in-game pixel
+const customIds=()=>new Set(game('customFighters').map(f=>f.id));
+function characterList(){
+  const q=$('characterSearch').value.toLowerCase();
+  const custom=customIds();
+  $('characterList').replaceChildren(...fighters.filter(f=>f.name.toLowerCase().includes(q)).map(f=>el('button',{onclick:()=>confirmLeave()&&openCharacter(f.id),dataset:{id:f.id}},
+    el('span',{textContent:f.name}),el('span',{className:'tag',textContent:custom.has(f.id)?'new · S'+f.season:'S'+(f.season??1)}))));
+  $('draftList').replaceChildren(...(drafts.length?[el('h3',{textContent:'Saved drafts'})]:[]),...drafts.map((d,i)=>el('button',{onclick:()=>confirmLeave()&&openDraft(i)},
+    el('span',{textContent:d.name||'Untitled'}),el('span',{className:'tag',textContent:'draft'}))));
+  markCharacter();
+}
+function markCharacter(){[...$('characterList').children].forEach(b=>b.setAttribute('aria-current',b.dataset.id===character?.id&&!character?.isNew));}
+function confirmLeave(){return !dirty.characters||confirm('Discard unsaved changes to '+(character?.name||'this character')+'?');}
+function characterChanged(){
+  const count=JSON.stringify(character)!==JSON.stringify(loaded)?1:0;
+  setDirty('characters',count,'characterCount');
+  if(count) $('characterCount').textContent=character.isNew?'Not in the game yet — press Save to add it':'Unsaved changes';
+}
+// Read a fighter (built-in or new) into an editable draft.
+function readCharacter(id){
+  const roster=game('roster'), index=roster.findIndex(e=>e.id===id), entry=roster[index];
+  const custom=game('customFighters').find(f=>f.id===id);
+  if(custom){
+    const c=clone(custom);
+    return {...blankCharacter(),...c,art:c.art??null,isNew:false,custom:true,rosterIndex:index,tintOn:!!c.tint,tint:{...defaultTint(),...c.tint},
+      stats:{speed:c.speed,power:c.power,reach:c.reach,maxHp:c.maxHp??100,artHeight:c.artHeight??206},
+      skills:(c.skills??[]).map(s=>({name:s.name,effect:s.effect,base:s})),story:{title:'',biography:'',opening:'',epilogueTitle:'',epilogue:'',...c.story},
+      outfit:0,poses:c.poses??[],poseUploads:{},poseRemovals:[],
+      poseScales:Object.fromEntries(Object.entries(game('fighterLookEdits')[id]?.poseScales??{}).map(([key,v])=>[keyToRef(key),v]))};
+  }
+  const edit=game('fighterLookEdits')[id]??{};
+  const tint=edit.tint===null?null:{...builtInTints[id],...edit.tint};
+  const sig=game('signatureSupers')[id], second=game('secondSupers')[id], shot=game('projectilesByFighter')[id];
+  const storyTable=game('characterStories')[id]?'characterStories':game('zigCharacterStories')[id]?'zigCharacterStories':null;
+  const [title='',biography='',opening='']=storyTable?game(storyTable)[id]:[];
+  const lines=game('fighterDialogue')[id]??{intro:[],win:[],loss:[]};
+  const season=entry.season??1;
+  return {isNew:false,custom:false,id,rosterIndex:index,name:entry.name,style:entry.style??'',faction:entry.faction??'',desc:entry.desc??'',season,
+    accent:entry.accent,color:entry.color??'#333344',tintOn:!!(tint&&Object.keys(tint).length),tint:{...defaultTint(),...tint},
+    stats:{speed:entry.speed,power:entry.power,reach:entry.reach,maxHp:entry.maxHp??100,artHeight:entry.artHeight??206},
+    skills:[sig&&{name:sig.name,effect:sig.effect??''},second&&{name:second.name,effect:second.effect??''}].filter(Boolean),
+    projectile:shot?{label:shot.label??'',shape:shot.shape,color:shot.color??(shot.colors?.[0]??entry.accent),speed:shot.speed}:null,
+    storyTable,story:{title,biography,opening,epilogueTitle:game('characterEpilogueTitles')[season]?.[id]??'',epilogue:game('characterEpilogues')[season]?.[id]??''},
+    intro:[...(lines.intro??[])],win:[...(lines.win??[])],loss:[...(lines.loss??[])],costumes:null,
+    costumeScales:Object.fromEntries(game('costumeOptions')(id).map(({slot})=>[slot,edit.costumeScales?.[slot]??1])),
+    outfit:0,artUploads:{},artRemovals:[],poseScales:Object.fromEntries(Object.entries(edit.poseScales??{}).map(([key,v])=>[keyToRef(key),v]))};
+}
+function defaultTint(){return {from:240,to:320,shift:-40,minSaturation:.2,maxLightness:1};}
+function blankCharacter(){
+  return {isNew:true,custom:true,id:'',name:'',style:'',faction:'Independent',desc:'',season:1,accent:'#ffd27d',color:'#2a3044',
+    art:'bryan',upload:null,tintOn:false,tint:defaultTint(),stats:{speed:3.4,power:1.05,reach:122,maxHp:100,artHeight:204},
+    skills:[{name:'',effect:'burst',base:null},{name:'',effect:'rings',base:null}],projectile:{label:'',shape:'star',color:'#ffd27d',speed:12},
+    story:{title:'',biography:'',opening:'',epilogueTitle:'',epilogue:''},intro:['','',''],win:['','','','',''],loss:['','','','',''],
+    costumes:[{name:'Original'}],voice:{kind:'male',f0:125},poseScales:{},outfit:0,poses:[],poseUploads:{},poseRemovals:[]};
+}
+function openCharacter(id){
+  character=readCharacter(id);loaded=clone(character);
+  renderCharacter();characterChanged();characterList();
+  selectedPose=null;
+  if($('charactersView').classList.contains('on')) history.replaceState(null,'','#characters/'+id);
+}
+function openNew(draft){character=draft;selectedPose=null;loaded=clone(blankCharacter());renderCharacter();characterChanged();markCharacter();}
+async function openDraft(i){
+  const d=clone(drafts[i]);d.isNew=!game('customFighters').some(f=>f.id===d.id);d.draftIndex=i;
+  d.poseUploads??={};d.poseRemovals??=[];d.poses??=[];d.outfit=0;
+  for(const upload of Object.values(d.poseUploads)) if(upload.url) upload.sprite=await spriteFromUrl(upload.url);
+  openNew(d);
+  if(d.upload){await loadUploadSprite();drawCharacterArt();}
+}
+$('newCharacter').onclick=()=>confirmLeave()&&openNew(blankCharacter());
+$('randomCharacter').onclick=()=>confirmLeave()&&openNew(randomCharacter());
+$('characterSearch').oninput=characterList;
+
+// ----- sprite helpers -----
+function spriteCanvas(sprite,tint,height){
+  const c=document.createElement('canvas');c.width=sprite.w;c.height=sprite.h;
+  const pen=c.getContext('2d',{willReadFrequently:true});
+  if(sprite.original) pen.putImageData(sprite.original,0,0);
+  else pen.drawImage(sprite.image,sprite.x,sprite.y,sprite.w,sprite.h,0,0,sprite.w,sprite.h);
+  if(tint) game('tintSprite')({image:c,x:0,y:0,w:sprite.w,h:sprite.h},tint);
+  if(!height) return c;
+  const out=document.createElement('canvas'), scale=height/sprite.h;
+  out.width=Math.max(1,Math.round(sprite.w*scale));out.height=height;
+  out.getContext('2d').drawImage(c,0,0,out.width,out.height);
+  return out;
+}
+function artSource(c){
+  // The art the preview starts from: base fighter art, uploaded art, or the fighter's own sprite.
+  if(c.custom&&c.art) return game('sprites')[game('roster').findIndex(e=>e.id===c.art)];
+  if(c.custom&&c.upload) return c.uploadSprite??null;
+  return game('sprites')[c.rosterIndex];
+}
+function actionFramesOf(c){
+  const id=c.custom?c.art:c.id;
+  if(!id) return [];
+  const frames=[];
+  for(const [key,sprite] of game('actionFrames')) if(key.endsWith('/'+id)&&!key.startsWith('icon/')) frames.push([key.split('/')[0],sprite]);
+  return frames;
+}
+function currentTint(){
+  if(!character.tintOn) return null;
+  const t={...character.tint};
+  if(t.hue===undefined) delete t.hue;
+  return t;
+}
+function costumeFilter(costume){
+  return costume?`hue-rotate(${costume.hue??0}deg) saturate(${costume.saturate??1}) brightness(${costume.brightness??1})`:'none';
+}
+function filtered(canvas,filter){
+  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
+  const pen=out.getContext('2d');pen.filter=filter;pen.drawImage(canvas,0,0);return out;
+}
+function drawCharacterArt(){
+  const c=character, base=artSource(c), stage=$('charStage'), framesBox=$('charFrames');
+  if(!stage) return;
+  if(!base){stage.replaceChildren(el('p',{className:'sub',textContent:'Pick a base fighter or upload a PNG to see the art.'}));framesBox.replaceChildren();return;}
+  const tint=currentTint();
+  const slot=c.outfit??0;
+  const selected=drawnCostumes(c).find(option=>option.slot===slot);
+  const costume=selected&&slot>0?game('outfitFrame')(c.id,slot,'idle'):null;
+  const big=selected&&slot>0&&!costume?el('p',{className:'sub',textContent:'Loading costume…'}):
+    spriteCanvas(costume??base,costume?null:tint,Math.round(c.stats.artHeight*previewScale));
+  const other=compareWith&&fighters.find(f=>f.id===compareWith);
+  const otherFigure=other?el('figure',{},spriteCanvas(game('sprites')[other.rosterIndex],null,Math.round((game('roster')[other.rosterIndex].artHeight??206)*previewScale)),
+    el('figcaption',{textContent:other.name+' · '+(game('roster')[other.rosterIndex].artHeight??206)})):null;
+  const aura=el('div',{style:`width:110px;height:300px;border-radius:55px;background:radial-gradient(closest-side,${c.accent}cc,${c.accent}00)`});
+  const card=el('div',{style:`width:150px;padding:12px;border-radius:10px;background:${c.color};border:2px solid ${c.accent};text-align:center;font-weight:800;letter-spacing:.08em;color:#fff`},c.name||'NAME');
+  stage.replaceChildren(el('figure',{},big,el('figcaption',{textContent:(selected?.name??'Battle sprite')+' · '+c.stats.artHeight})),...(otherFigure?[otherFigure]:[]),
+    el('figure',{},aura,el('figcaption',{textContent:'Accent glow'})),el('figure',{},card,el('figcaption',{textContent:'Card colour'})));
+  const pending=!(slot===0&&(c.custom||actionFramesOf(c).length))&&game('ensureOutfitArt')(c.id,slot);
+  if(pending){
+    const failure=()=>el('p',{className:'sub',textContent:'Could not load this costume.'});
+    framesBox.replaceChildren(el('p',{className:'sub',textContent:'Loading costume poses…'}));
+    pending.then(()=>{if(character===c&&c.outfit===slot) drawCharacterArt();})
+      .catch(()=>{if(character===c&&c.outfit===slot) framesBox.replaceChildren(failure());});
+  }
+  else drawPoses(c,base,tint,framesBox);
+  const band=document.querySelector('#charTint .hueband i');
+  if(band){const a=c.tint.from/360*100,b=c.tint.to/360*100;band.style.left=Math.min(a,b)+'%';band.style.width=Math.abs(b-a)+'%';band.style.borderStyle=c.tint.from>c.tint.to?'dashed':'solid';}
+  document.querySelectorAll('.drawn-costume').forEach(button=>{
+    const i=+button.dataset.slot, thumb=button.querySelector('canvas');
+    button.setAttribute('aria-pressed',String(i===slot));
+    const paint=()=>{
+      const art=i===0?base:game('outfitFrame')(c.id,i,'idle');
+      if(!art) return;
+      const out=spriteCanvas(art,i===0?tint:null,84);
+      thumb.width=out.width;thumb.height=out.height;thumb.getContext('2d').drawImage(out,0,0);
+    };
+    const loading=i>0&&game('ensureOutfitArt')(c.id,i);
+    if(loading) loading.then(paint).catch(()=>{});
+    else paint();
+  });
+  document.querySelectorAll('.costume').forEach(row=>{
+    const i=+row.dataset.slot, thumb=row.querySelector('canvas');
+    if(c.custom){
+      const size=c.costumes[i].scale??1;
+      const out=filtered(spriteCanvas(base,tint,Math.round(110*size)),costumeFilter(c.costumes[i]));
+      thumb.width=out.width;thumb.height=out.height;thumb.getContext('2d').drawImage(out,0,0);
+    }else{
+      const size=c.costumeScales[i]??1;
+      const paint=()=>{const art=game('outfitFrame')(c.id,i,'idle')??(i===0?base:null);
+        if(!art){thumb.width=1;thumb.height=1;return;}
+        const out=spriteCanvas(art,i===0?tint:null,Math.round(110*size));
+        thumb.width=out.width;thumb.height=out.height;thumb.getContext('2d').drawImage(out,0,0);};
+      const pending=i>0&&game('ensureOutfitArt')(c.id,i);
+      pending?pending.then(paint):paint();
+    }
+  });
+}
+function drawPoses(c,base,tint,framesBox){
+  const poses=posesOf(c), slot=c.outfit??0;
+  const filter=c.custom?costumeFilter(c.costumes?.[slot]):'none';
+  const art=(item,height)=>{
+    const source=item.sprite??base;
+    const canvas=spriteCanvas(source,item.kind==='costume'?null:tint,Math.max(20,height));
+    const out=filter&&filter!=='none'?filtered(canvas,filter):canvas;
+    if(['auto','missing','removed'].includes(item.kind)) out.style.opacity=.35;
+    return out;
+  };
+  framesBox.replaceChildren(...poses.map(item=>{
+    const size=poseSize(c,item);
+    const fig=el('figure',{title:'Click to resize this pose',style:'cursor:pointer;padding:4px;border-radius:6px;border:1px solid '+(selectedPose===item.ref?'var(--gold)':'transparent')},
+      art(item,Math.round(c.stats.artHeight*size*previewScale*.45)),
+      el('figcaption',{style:item.kind==='missing'||item.kind==='generated'?'color:var(--gold)':'',textContent:item.pose+(item.kind==='auto'?' · automatic':item.kind==='upload'?' · your PNG':
+        item.kind==='missing'?' · needs drawing':item.kind==='generated'?' · stand-in, needs drawing':item.kind==='removed'?' · removed on save':'')+(c.poseScales?.[item.ref]!==undefined?' · '+Math.round(size*100)+'%':'')}));
+    fig.onclick=()=>{selectedPose=selectedPose===item.ref?null:item.ref;drawCharacterArt();};
+    return fig;
+  }));
+  const editor=$('poseEditor');
+  if(!editor) return;
+  const item=poses.find(p=>p.ref===selectedPose);
+  if(!item){editor.replaceChildren(el('p',{className:'sub',textContent:'Click any pose above to resize it'+(c.custom&&!c.art||c.artUploads?' or upload its drawing':'')+'.'}));return;}
+  const idle=poses.find(p=>p.pose==='idle')??{sprite:base,ref:'',pose:'idle',kind:'action'};
+  const size=poseSize(c,item);
+  const out=el('output',{textContent:Math.round(size*100)+'%'});
+  const input=el('input',{type:'range',min:.4,max:1.6,step:.01,value:size});
+  input.oninput=()=>{c.poseScales={...c.poseScales,[item.ref]:+input.value};out.textContent=Math.round(input.value*100)+'%';characterChanged();
+    clearTimeout(poseTimer);poseTimer=setTimeout(drawCharacterArt,60);};
+  const tools=el('div',{className:'row'},el('button',{className:'act small',textContent:'Reset size',onclick:()=>{const next={...c.poseScales};delete next[item.ref];c.poseScales=next;characterChanged();drawCharacterArt();}}));
+  if(c.custom&&!c.art&&slot===0){
+    const file=el('input',{type:'file',accept:'image/png'});
+    file.onchange=()=>{const f=file.files[0];if(!f) return;const reader=new FileReader();
+      reader.onload=async()=>{const sprite=await spriteFromUrl(reader.result);c.poseUploads={...c.poseUploads,[item.pose]:{url:reader.result,sprite}};
+        c.poseRemovals=(c.poseRemovals??[]).filter(p=>p!==item.pose);characterChanged();drawCharacterArt();};reader.readAsDataURL(f);};
+    tools.append(el('label',{className:'act small'},'Upload PNG for this pose ',file));
+    if(item.kind==='upload') tools.append(el('button',{className:'act small',textContent:'Use automatic pose',onclick:()=>{
+      const uploads={...c.poseUploads};delete uploads[item.pose];c.poseUploads=uploads;
+      if(c.poses?.includes(item.pose)) c.poseRemovals=[...new Set([...(c.poseRemovals??[]),item.pose])];
+      characterChanged();drawCharacterArt();}}));
+  }
+  if(c.artUploads&&slot===0&&item.ref.startsWith('a:')){
+    // Real drawn art for a built-in fighter: replaces the stand-in or original pose of this name.
+    const file=el('input',{type:'file',accept:'image/png'});
+    file.onchange=()=>{const f=file.files[0];if(!f) return;const reader=new FileReader();
+      reader.onload=async()=>{const sprite=await spriteFromUrl(reader.result);c.artUploads={...c.artUploads,[item.pose]:{url:reader.result,sprite}};
+        c.artRemovals=c.artRemovals.filter(p=>p!==item.pose);characterChanged();drawCharacterArt();};reader.readAsDataURL(f);};
+    tools.append(el('label',{className:'act small'},'Upload drawing (PNG) ',file));
+    if(c.artUploads[item.pose]) tools.append(el('button',{className:'act small',textContent:'Cancel upload',onclick:()=>{
+      const next={...c.artUploads};delete next[item.pose];c.artUploads=next;characterChanged();drawCharacterArt();}}));
+    else if(item.sprite?.uploaded) tools.append(el('button',{className:'act small',textContent:item.kind==='removed'?'Keep drawing':'Remove drawing',onclick:()=>{
+      c.artRemovals=item.kind==='removed'?c.artRemovals.filter(p=>p!==item.pose):[...c.artRemovals,item.pose];characterChanged();drawCharacterArt();}}));
+  }
+  const brief=poseBriefs[item.pose]&&c.artUploads?el('p',{className:'sub'},'Brief: '+poseBriefs[item.pose]+' Transparent PNG, side view facing right, whole body, feet on the bottom edge. ',
+    el('a',{href:'/tools/art-brief/reference/'+c.id+'.jpg',target:'_blank',textContent:'Reference sheet'}),' · ',el('a',{href:'/tools/art-brief/README.md',target:'_blank',textContent:'Full brief'})):null;
+  const pair=el('div',{className:'stage',style:'margin-top:8px'},
+    el('figure',{},art(idle,Math.round(c.stats.artHeight*poseSize(c,idle)*previewScale)),el('figcaption',{textContent:'idle (for comparison)'})),
+    el('figure',{},art(item,Math.round(c.stats.artHeight*size*previewScale)),el('figcaption',{textContent:item.pose+(item.kind==='auto'?' · animated automatically from the standing art':' · as drawn in battle')})));
+  editor.replaceChildren(el('div',{className:'grid'},el('div',{className:'ctl wide'},el('label',{},'Size of the “'+item.pose+'” pose',out),
+    el('p',{textContent:item.kind==='auto'?'No picture yet: the game bends the standing art into this pose. Upload a PNG to replace it.':
+      item.kind==='missing'?'No drawing yet: the game borrows another pose or bends the standing art. Upload a drawing to use it.':
+      item.kind==='generated'?'Stand-in built from this fighter’s guard or walk drawing. Upload a real drawing to replace it.':
+      'Relative to the fighter’s height. Both poses below stand on the same floor at true scale.'}),input,tools)),...(brief?[brief]:[]),pair);
+}
+async function spriteFromUrl(url){
+  const image=new Image();image.src=url;await image.decode();
+  const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;
+  const pen=c.getContext('2d',{willReadFrequently:true});pen.drawImage(image,0,0);
+  return game('trimSprite')(c,pen);
+}
+// ----- form building blocks -----
+function textCtl(label,help,get,set,{area=false,wide=false,list=null}={}){
+  const input=area?el('textarea',{value:get()??''}):el('input',{type:'text',value:get()??''});
+  if(list){const id='dl'+Math.random().toString(36).slice(2);input.setAttribute('list',id);input.after?.(el('datalist',{id},...list.map(v=>el('option',{value:v}))));}
+  input.oninput=()=>{set(input.value);characterChanged();if(label==='Name') drawCharacterArt();};
+  const box=el('div',{className:'ctl'+(wide||area?' wide':'')},el('label',{},label),help?el('p',{textContent:help}):null,input);
+  if(list){const id='dl'+Math.random().toString(36).slice(2);input.setAttribute('list',id);box.append(el('datalist',{id},...list.map(v=>el('option',{value:v}))));}
+  return box;
+}
+function rangeCtl(label,help,get,set,min,max,step,fmt=v=>v,redraw=false){
+  const input=el('input',{type:'range',min,max,step,value:get()});
+  const out=el('output',{textContent:fmt(+input.value)});
+  input.oninput=()=>{set(+input.value);out.textContent=fmt(+input.value);characterChanged();if(redraw) drawCharacterArt();};
+  return el('div',{className:'ctl'},el('label',{},label,out),help?el('p',{textContent:help}):null,input);
+}
+function selectCtl(label,help,options,get,set,redraw=false){
+  const sel=el('select',{},...options.map(([v,t])=>el('option',{value:v,textContent:t})));sel.value=get();
+  sel.onchange=()=>{set(sel.value);characterChanged();if(redraw) drawCharacterArt();};
+  return el('div',{className:'ctl'},el('label',{},label),help?el('p',{textContent:help}):null,sel);
+}
+function colorCtl(label,help,key){
+  const input=el('input',{type:'color',value:character[key]}), hex=el('output',{textContent:character[key]});
+  input.oninput=()=>{character[key]=input.value;hex.textContent=input.value;characterChanged();drawCharacterArt();};
+  return el('div',{className:'ctl'},el('label',{},label,hex),el('p',{textContent:help}),input);
+}
+function linesCtl(label,key){
+  const box=el('div',{className:'ctl wide'},el('label',{},label,el('button',{className:'act small',textContent:'+ Add line',onclick:()=>{character[key].push('');characterChanged();renderCharacter();}})));
+  const list=el('div',{className:'lines'});
+  character[key].forEach((line,i)=>{
+    const input=el('input',{type:'text',value:line});
+    input.oninput=()=>{character[key][i]=input.value;characterChanged();};
+    list.append(el('div',{},input,el('button',{className:'act small',textContent:'✕',title:'Delete line',onclick:()=>{character[key].splice(i,1);characterChanged();renderCharacter();}})));
+  });
+  box.append(list);return box;
+}
+function section(title,dice){
+  return el('div',{className:'section'},title,dice&&character.custom?el('button',{className:'act small',textContent:'🎲 Randomize',onclick:()=>{dice();characterChanged();renderCharacter();}}):null);
+}
+function drawnCostumes(c){
+  return c.custom&&game('seasonFiveCostumeNames')[c.id]?game('costumeOptions')(c.id):[];
+}
+function selectOutfit(slot){
+  character.outfit=slot;selectedPose=null;loaded.outfit=slot;
+  if($('outfitPicker')) $('outfitPicker').value=slot;
+  drawCharacterArt();
+}
+function drawnCostumePicker(c){
+  const options=drawnCostumes(c);
+  if(!options.length) return null;
+  return el('div',{className:'drawn-costumes',role:'group',ariaLabel:'Costumes'},...options.map(({name,slot})=>
+    el('button',{type:'button',className:'drawn-costume',dataset:{slot},
+      ariaPressed:String(slot===c.outfit),onclick:()=>selectOutfit(slot)},
+      el('canvas',{ariaHidden:'true'}),el('span',{textContent:name}))));
+}
+function outfitPicker(){
+  const c=character;
+  const names=c.custom&&!game('seasonFiveCostumeNames')[c.id]?(c.costumes??[]).map((x,i)=>i===0?'Original':x.name||'Costume '+i):game('costumeOptions')(c.id).map(o=>o.name);
+  if(names.length<2) return null;
+  const sel=el('select',{id:'outfitPicker',ariaLabel:'Costume for animation poses',style:'text-transform:none;letter-spacing:0'},...names.map((n,i)=>el('option',{value:i,textContent:n})));
+  sel.value=c.outfit??0;
+  sel.onchange=()=>selectOutfit(+sel.value);
+  return sel;
+}
+function renderCharacter(){
+  const c=character, main=$('characterMain');
+  $('characterDelete').hidden=!(c.custom&&!c.isNew);
+  const head=el('div',{},el('h2',{textContent:c.name||(c.isNew?'New character':'')}),
+    el('div',{className:'sub',textContent:c.isNew?'New character — not in the game until you press Save.':(c.custom?'Character you made':'Built-in character')+' · Season '+c.season}));
+  const costumes=drawnCostumePicker(c);
+  const parts=[head,...(costumes?[section('Costumes'),costumes]:[]),el('div',{className:'stage',id:'charStage'}),el('div',{className:'section'},'Animation poses',outfitPicker()),el('div',{className:'frames',id:'charFrames'}),el('div',{id:'poseEditor'})];
+  parts.push(section('Size'),el('div',{className:'grid'},
+    rangeCtl('Sprite height','How tall the character stands in battle (most fighters are about 190–214).',()=>c.stats.artHeight,v=>c.stats.artHeight=v,150,250,1,v=>v,true),
+    selectCtl('Compare with','Shown next to the sprite at true scale.',[['','Nobody'],...fighterOptions([c.id])],()=>compareWith,v=>{compareWith=v;},true)));
+
+  // Art
+  if(c.custom){
+    parts.push(section('Art'));
+    const baseOptions=fighters.filter(f=>!customIds().has(f.id)&&actionFramesOf({custom:true,art:f.id}).length>=6).map(f=>[f.id,f.name]);
+    const upload=el('input',{type:'file',accept:'image/png'});
+    upload.onchange=()=>{const file=upload.files[0];if(!file) return;const reader=new FileReader();
+      reader.onload=()=>{c.upload=reader.result;c.art=null;loadUploadSprite().then(()=>{characterChanged();renderCharacter();});};reader.readAsDataURL(file);};
+    parts.push(el('div',{className:'grid'},
+      selectCtl('Base art','Body and animations come from this fighter. Recolor below to make it your own.',[['','(Uploaded PNG)'],...baseOptions],()=>c.art??'',v=>{c.art=v||null;if(v) c.upload=null;renderCharacter();},true),
+      el('div',{className:'ctl'},el('label',{},'Or upload a PNG'),el('p',{textContent:'A standing pose on a transparent background, facing right. Then upload a picture for each animation pose below; poses without one are animated from the standing art.'}),upload)));
+  }
+  // Swatches and recolor
+  parts.push(section('Swatches'),el('div',{className:'grid'},colorCtl('Accent','Name, aura, hit sparks and highlights.','accent'),colorCtl('Card colour','Roster card background.','color')));
+  const tintToggle=el('input',{type:'checkbox',checked:c.tintOn});
+  tintToggle.onchange=()=>{c.tintOn=tintToggle.checked;characterChanged();drawCharacterArt();};
+  parts.push(el('div',{className:'section'},'Sprite recolor',el('label',{style:'text-transform:none;letter-spacing:0'},tintToggle,' Recolor one hue band of the art'),
+    c.custom?el('button',{className:'act small',textContent:'🎲 Random recolor',onclick:()=>{c.tint=randomTint();c.tintOn=true;characterChanged();renderCharacter();}}):null));
+  const t=c.tint;
+  parts.push(el('div',{className:'grid',id:'charTint'},
+    el('div',{className:'ctl wide'},el('label',{},'Hue band being recolored'),el('div',{className:'hueband'},el('i'))),
+    rangeCtl('Band start','Hue where the recolor starts (0–360).',()=>t.from,v=>{t.from=v;c.tintOn=true;tintToggle.checked=true;},0,360,1,v=>v+'°',true),
+    rangeCtl('Band end','Lower than the start wraps through red.',()=>t.to,v=>{t.to=v;c.tintOn=true;tintToggle.checked=true;},0,360,1,v=>v+'°',true),
+    rangeCtl('Hue shift','How far to turn those colours.',()=>t.shift??0,v=>{t.shift=v;delete t.hue;c.tintOn=true;tintToggle.checked=true;},-180,180,1,v=>v+'°',true),
+    rangeCtl('Ignore greys below','Skips skin, metal and greys.',()=>t.minSaturation??.2,v=>{t.minSaturation=v;},0,1,.01,v=>v.toFixed(2),true),
+    rangeCtl('Ignore highlights above','Keeps bright highlights.',()=>t.maxLightness??1,v=>{t.maxLightness=v;},0,1,.01,v=>v.toFixed(2),true)));
+
+  // Info
+  parts.push(section('Info',()=>Object.assign(c,randomInfo(c))));
+  const factions=[...new Set(game('roster').map(e=>e.faction).filter(Boolean)),'Independent'];
+  parts.push(el('div',{className:'grid'},
+    textCtl('Name','Shown on cards and in fights.',()=>c.name,v=>c.name=v),
+    textCtl('Fighting style','Short tag, e.g. “storm duelist”.',()=>c.style,v=>c.style=v),
+    textCtl('Faction','',()=>c.faction,v=>c.faction=v,{list:factions}),
+    c.custom?selectCtl('Season','Which story season this character belongs to.',seasonOptions(),()=>String(c.season),v=>c.season=+v)
+      :el('div',{className:'ctl'},el('label',{},'Season'),el('p',{textContent:'Built-in characters keep their season.'}),el('b',{textContent:'Season '+c.season})),
+    textCtl('Description','',()=>c.desc,v=>c.desc=v,{area:true}),
+    rangeCtl('Speed','Walk and dash speed.',()=>c.stats.speed,v=>c.stats.speed=v,2.2,5.4,.05,v=>v.toFixed(2)),
+    rangeCtl('Power','Damage multiplier.',()=>c.stats.power,v=>c.stats.power=v,.8,1.5,.01,v=>v.toFixed(2)),
+    rangeCtl('Reach','Attack reach in pixels.',()=>c.stats.reach,v=>c.stats.reach=v,100,155,1),
+    rangeCtl('Health','Maximum health.',()=>c.stats.maxHp,v=>c.stats.maxHp=v,80,130,1)));
+
+  // Skills
+  parts.push(section('Skills',()=>Object.assign(c,randomSkills(c))));
+  const effectOptions=effects.map(e=>[e,e]), shapeOptions=shapes.map(s=>[s,s]);
+  const skillCtls=c.skills.map((s,i)=>[
+    textCtl('Super '+(i+1)+' name','Shouted in battle.',()=>s.name,v=>s.name=v),
+    selectCtl('Super '+(i+1)+' effect','The visual effect of this super.',effectOptions,()=>s.effect,v=>s.effect=v)]).flat();
+  if(c.projectile) skillCtls.push(
+    textCtl('Projectile name','',()=>c.projectile.label,v=>c.projectile.label=v),
+    selectCtl('Projectile sprite','What the projectile looks like.',shapeOptions,()=>c.projectile.shape,v=>c.projectile.shape=v),
+    (()=>{const input=el('input',{type:'color',value:toHex(c.projectile.color)});input.oninput=()=>{c.projectile.color=input.value;characterChanged();};
+      return el('div',{className:'ctl'},el('label',{},'Projectile colour'),el('p',{textContent:'Glow colour of the projectile.'}),input);})());
+  else skillCtls.push(el('div',{className:'ctl'},el('label',{},'Projectile'),el('p',{textContent:'This fighter has no projectile.'})));
+  parts.push(el('div',{className:'grid'},...skillCtls));
+
+  // Costumes (new characters: colour variants)
+  if(c.custom){
+    parts.push(costumes?section('Original outfit settings'):section('Costumes',()=>{c.costumes=randomCostumes();}));
+    c.costumes.forEach((costume,i)=>{
+      const field=(label,key,min,max,step,def)=>{const input=el('input',{type:'range',min,max,step,value:costume[key]??def});
+        input.oninput=()=>{costume[key]=+input.value;characterChanged();drawCharacterArt();};return el('div',{},el('label',{textContent:label}),input);};
+      const name=el('input',{type:'text',value:costume.name??''});name.oninput=()=>{costume.name=name.value;characterChanged();};
+      parts.push(el('div',{className:'costume',dataset:{slot:i}},el('canvas'),el('div',{},el('label',{textContent:i===0?'Original outfit':'Costume '+i}),name),
+        field('Size','scale',.75,1.3,.01,1),
+        i===0?el('div',{className:'sub',style:'grid-column:span 2;margin:0',textContent:'The original look (with the recolor above).'}):field('Hue','hue',-180,180,1,0),
+        i===0?null:el('div',{},field('Saturation','saturate',.3,1.8,.05,1),field('Brightness','brightness',.5,1.4,.05,1)),
+        i===0?el('span'):el('button',{className:'act small',textContent:'✕',onclick:()=>{c.costumes.splice(i,1);characterChanged();renderCharacter();}})));
+    });
+    if(!costumes) parts.push(el('button',{className:'act',textContent:'+ Add costume',onclick:()=>{c.costumes.push(randomCostumes()[1]);characterChanged();renderCharacter();}}));
+  }else{
+    parts.push(section('Costumes'),el('p',{className:'sub',textContent:'Built-in costumes use their own artwork. Adjust how large each one is drawn in battle.'}));
+    for(const {name,slot} of game('costumeOptions')(c.id)){
+      const out=el('output',{textContent:Math.round((c.costumeScales[slot]??1)*100)+'%'});
+      const input=el('input',{type:'range',min:.75,max:1.3,step:.01,value:c.costumeScales[slot]??1});
+      input.oninput=()=>{c.costumeScales[slot]=+input.value;out.textContent=Math.round(input.value*100)+'%';characterChanged();drawCharacterArt();};
+      parts.push(el('div',{className:'costume',dataset:{slot}},el('canvas'),el('div',{},el('label',{textContent:slot===0?'Original outfit':'Costume '+slot}),el('b',{textContent:name})),
+        el('div',{style:'grid-column:span 3'},el('label',{},'Size ',out),input),el('span')));
+    }
+  }
+
+  // Story
+  parts.push(section('Story',()=>Object.assign(c,randomStory(c))));
+  parts.push(el('div',{className:'grid'},
+    textCtl('Story title','',()=>c.story.title,v=>c.story.title=v,{wide:true}),
+    textCtl('Biography','Who they are.',()=>c.story.biography,v=>c.story.biography=v,{area:true}),
+    textCtl('Story opening','Why they fight this season.',()=>c.story.opening,v=>c.story.opening=v,{area:true}),
+    textCtl('Epilogue title','',()=>c.story.epilogueTitle,v=>c.story.epilogueTitle=v,{wide:true}),
+    textCtl('Epilogue','Shown after they finish their season.',()=>c.story.epilogue,v=>c.story.epilogue=v,{area:true}),
+    linesCtl('Intro lines (before a fight)','intro'),linesCtl('Win lines','win'),linesCtl('Loss lines','loss')));
+
+  // Voice
+  if(c.custom){
+    parts.push(section('Voice'),el('div',{className:'grid'},
+      selectCtl('Voice type','Picks which recorded voices this character uses. Fine-tune in the Voices tab after saving.',[['male','Male'],['female','Female'],['elder','Elder'],['monster','Monster']],()=>c.voice.kind,v=>{c.voice.kind=v;c.voice.f0={male:125,female:230,elder:104,monster:80}[v];})));
+  }
+  main.replaceChildren(...parts);
+  drawCharacterArt();
+}
+function toHex(color){return /^#[0-9a-f]{6}$/i.test(color??'')?color:'#ffd27d';}
+async function loadUploadSprite(){
+  if(!character.upload) return;
+  const image=new Image();image.src=character.upload;await image.decode();
+  const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;c.getContext('2d').drawImage(image,0,0);
+  character.uploadSprite={image:c,x:0,y:0,w:c.width,h:c.height};
+}
+function poseKeys(c){return Object.fromEntries(Object.entries(c.poseScales??{}).map(([ref,v])=>[refToKey(ref,c.id),round(v)]));}
+function idFor(name){return name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function customRecord(c){
+  const skills=c.skills.map((s,i)=>({...(s.base??baseSkill(i)),name:s.name,effect:s.effect}));
+  const record={id:c.id,name:c.name.toUpperCase(),season:c.season,style:c.style,faction:c.faction||'Independent',desc:c.desc,
+    accent:c.accent,color:c.color,artHeight:c.stats.artHeight,speed:round(c.stats.speed),power:round(c.stats.power),reach:c.stats.reach,maxHp:c.stats.maxHp,
+    projectile:{...c.projectile,label:c.projectile.label||'Shot'},skills,
+    intro:c.intro.filter(Boolean),win:c.win.filter(Boolean),loss:c.loss.filter(Boolean),
+    costumes:c.costumes,story:c.story,voice:c.voice};
+  if(c.theme) record.theme=c.theme;
+  if(c.art) record.art=c.art;
+  else{
+    const poses=new Set([...(c.poses??[]),...Object.keys(c.poseUploads??{})]);
+    (c.poseRemovals??[]).forEach(p=>poses.delete(p));
+    if(poses.size){record.poses=[...poses];record.rev=Date.now();}
+  }
+  const tint=currentTint();if(tint) record.tint=tint;
+  for(const list of ['intro','win','loss']) if(!record[list].length) record[list]=['…'];
+  return record;
+}
+function baseSkill(slot){
+  const pool=skillPool();
+  return clone(pool[slot%pool.length]);
+}
+async function saveCharacter(){
+  document.activeElement?.blur?.();
+  const c=character;
+  if(!c.name.trim()) return flash('characterCount','Give the character a name first.','bad');
+  try{
+    if(c.custom){
+      if(c.isNew) c.id=idFor(c.name);
+      if(!c.id) return flash('characterCount','That name cannot be turned into an id.','bad');
+      if(c.isNew&&(fighterIds.has(c.id)||game('voiceProfiles')[c.id]))
+        return flash('characterCount','A fighter called “'+c.id+'” already exists. Pick another name.','bad');
+      if(!c.art&&!c.upload&&c.isNew) return flash('characterCount','Pick a base art or upload a PNG.','bad');
+      flash('characterCount','Saving…');
+      if(c.upload&&c.upload.startsWith('data:')){
+        const blob=await (await fetch(c.upload)).blob();
+        const r=await post('/api/sprite?id='+c.id,blob);
+        if(r.status!==200) throw new Error(r.data.error);
+      }
+      if(!c.art){
+        for(const [pose,{url}] of Object.entries(c.poseUploads??{})){
+          const blob=await (await fetch(url)).blob();
+          const pr=await post('/api/pose?id='+c.id+'&pose='+pose,blob);
+          if(pr.status!==200) throw new Error(pr.data.error);
+        }
+        for(const pose of c.poseRemovals??[]) await post('/api/pose?id='+c.id+'&pose='+pose,'remove');
+      }
+      const r=await post('/api/character',{fighter:customRecord(c)});
+      if(r.status!==200) throw new Error(r.data.error);
+      const poses=poseKeys(c);
+      const lr=await post('/api/look',{fighter:c.id,edit:Object.keys(poses).length?{poseScales:poses}:'reset'});
+      if(lr.status!==200) throw new Error(lr.data.error);
+    }else{
+      flash('characterCount','Saving…');
+      await saveBuiltIn(c,loaded);
+    }
+    setDirty('characters',0,'characterCount');
+    reloadTo('#characters/'+c.id);
+  }catch(error){flash('characterCount',error.message,'bad');}
+}
+async function saveBuiltIn(c,before){
+  // Swatches, recolor, stats, projectile look and super effects -> fighterLookEdits.
+  const edit={accent:c.accent,color:c.color,stats:{...c.stats,speed:round(c.stats.speed),power:round(c.stats.power)}};
+  const tint=currentTint();
+  if(tint) edit.tint=tint; else if(builtInTints[c.id]) edit.tint=null;
+  if(c.projectile) edit.projectile={shape:c.projectile.shape,color:c.projectile.color};
+  edit.effects=c.skills.map(s=>s.effect);
+  const scales=Object.fromEntries(Object.entries(c.costumeScales??{}).filter(([,v])=>v!==1));
+  if(Object.keys(scales).length) edit.costumeScales=scales;
+  const poses=poseKeys(c);if(Object.keys(poses).length) edit.poseScales=poses;
+  // Drawn pose art -> assets/art/<id>/<pose>.png
+  for(const [pose,{url}] of Object.entries(c.artUploads??{})){
+    const ar=await post('/api/art?form='+c.id+'&pose='+pose,await (await fetch(url)).blob());
+    if(ar.status!==200) throw new Error(ar.data.error);
+  }
+  for(const pose of c.artRemovals??[]) await post('/api/art?form='+c.id+'&pose='+pose,'remove');
+  let r=await post('/api/look',{fighter:c.id,edit});
+  if(r.status!==200) throw new Error(r.data.error);
+  // Names of skills -> the source text.
+  for(let i=0;i<c.skills.length;i++) if(c.skills[i].name!==before.skills[i].name) await replaceText(before.skills[i].name,c.skills[i].name);
+  if(c.projectile&&c.projectile.label!==before.projectile.label) await replaceText(before.projectile.label,c.projectile.label);
+  // Profile and story text -> story edits.
+  const edits=[];
+  for(const key of ['name','style','faction','desc']) if(c[key]!==before[key]) edits.push({data:'roster',path:[c.rosterIndex],key,op:'set',value:key==='name'?c.name.toUpperCase():c[key]});
+  const story=c.story, old=before.story;
+  if(c.storyTable&&(story.title!==old.title||story.biography!==old.biography||story.opening!==old.opening))
+    edits.push({data:c.storyTable,path:[],key:c.id,op:'set',value:[story.title,story.biography,story.opening]});
+  if(story.epilogue!==old.epilogue) edits.push({data:'characterEpilogues',path:[String(c.season)],key:c.id,op:story.epilogue?'set':'delete',value:story.epilogue});
+  if(story.epilogueTitle!==old.epilogueTitle) edits.push({data:'characterEpilogueTitles',path:[String(c.season)],key:c.id,op:story.epilogueTitle?'set':'delete',value:story.epilogueTitle});
+  for(const list of ['intro','win','loss']) if(JSON.stringify(c[list])!==JSON.stringify(before[list]))
+    edits.push({data:'fighterDialogue',path:[c.id],key:list,op:'set',value:c[list].filter(Boolean)});
+  if(edits.length){r=await post('/api/story-edits',{edits});if(r.status!==200) throw new Error(r.data.error);}
+}
+$('characterSave').onclick=saveCharacter;
+$('characterDiscard').onclick=()=>{if(!dirty.characters) return;character=clone(loaded);if(character.isNew) character=blankCharacter();renderCharacter();characterChanged();};
+$('characterDelete').onclick=async()=>{
+  const c=character;
+  if(!confirm('Delete '+c.name+' from the game? Their story enemy settings stay, but they will no longer appear.')) return;
+  const r=await post('/api/character',{id:c.id,delete:true});
+  if(r.status!==200) return flash('characterCount',r.data.error,'bad');
+  setDirty('characters',0,'characterCount');reloadTo('#characters');
+};
+$('characterDraft').onclick=async()=>{
+  const d=clone({...character,uploadSprite:undefined,poseUploads:Object.fromEntries(Object.entries(character.poseUploads??{}).map(([k,v])=>[k,{url:v.url}]))});
+  if(!d.name) d.name='Untitled';
+  if(character.draftIndex!==undefined) drafts[character.draftIndex]=d; else {drafts.push(d);character.draftIndex=drafts.length-1;}
+  const r=await post('/api/drafts',{drafts});
+  if(r.status!==200) return flash('characterCount',r.data.error,'bad');
+  characterList();
+  flash('characterCount','Draft saved to tools/database/drafts.json. It is not in the game until you press Save.','ok');
+};
+
+// ----- random generator -----
+const syllables=['ka','ri','zan','vel','mor','tha','ix','lo','dra','sen','qua','bel','nyx','ro','tor','em','vash','ul','cy','fen','gar','sol','ae','rin','kor','ly','mae','zor'];
+const styles=['storm duelist','iron brawler','shadow archer','rune knight','beast tamer','blade dancer','flame monk','chain fighter','gunslinger','crystal mage','wind boxer','bone reaper','spear sentinel','thunder priest','gravity fist','mirror thief'];
+const places=['the Berican woods','Colledo’s turbines','the Shiva highlands','Ifrit’s glass causeway','the ruins of Zig','a drowned harbour','the Gavarra peaks','a cult prison','the Lambda rooftops','a forgotten monastery'];
+const traits=['A quiet','A reckless','A disgraced','A cheerful','A grim','A scarred','A young','A veteran','A runaway','A sworn'];
+const goals=['hunts the Genesis spawn that burned their home','guards a secret the cults want buried','fights to pay off a debt to Sigma','chases a voice heard through the Genesis gate','wants to prove the Ciphers wrong','searches for a missing sibling','sells their blade to whoever pays first','keeps a promise made to a dying friend'];
+const adjectives=['Crimson','Silent','Shattered','Thunder','Hollow','Radiant','Ashen','Frozen','Iron','Eclipse','Gale','Venom','Starfall','Abyssal','Solar','Phantom','Grave','Wild'];
+const nouns=['Fang','Requiem','Tempest','Verdict','Halo','Breaker','Cascade','Crown','Rift','Lance','Bloom','Howl','Pulse','Edict','Talon','Nova','Spiral','Oath'];
+const costumeWords=[['Night','Royal','Desert','Frost','Ember','Jade','Storm','Blood','Ivory','Shadow','Dawn','Ocean'],['Garb','Uniform','Outfit','Armor','Coat','Regalia','Attire','Robes','Gear']];
+const introPool=['{n} doesn’t lose twice.','Step aside or step up.','Let’s see what you’re made of.','I didn’t come this far to talk.','You’re in my way.','Make it quick. I have somewhere to be.','Show me something new.','The gate is watching. Don’t disappoint it.'];
+const winPool=['Next.','Is that everything?','Get up when you’re ready.','That one was close. Almost.','Remember this feeling.','Told you.','I’ll be waiting for a rematch.','Not bad. Not good enough.','{n} walks on.','Stay down.'];
+const lossPool=['I misjudged you.','This isn’t over.','Fine. You win this one.','I need to get stronger.','Tell no one about this.','Next time, I won’t hold back.','You fought well.','I can still stand. Barely.','The road ends here. For now.','Remember my name.'];
+const fmt=(line,c)=>line.replaceAll('{n}',c.name?c.name[0]+c.name.slice(1).toLowerCase():'I');
+function randomName(){let n='';const count=2+Math.floor(Math.random()*2);for(let i=0;i<count;i++) n+=pick(syllables);return n.slice(0,9).toUpperCase();}
+function randomColor(l=60){const h=Math.floor(Math.random()*360);return hslHex(h,70+Math.random()*25,l);}
+function hslHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return '#'+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');}
+function randomTint(){const from=Math.floor(Math.random()*360);return {from,to:(from+60+Math.floor(Math.random()*60))%360,shift:pick([-1,1])*Math.floor(rand(60,160)),minSaturation:.2,maxLightness:1};}
+function randomInfo(c){
+  let name;do{name=randomName();}while(fighterIds.has(idFor(name)));
+  const style=pick(styles);
+  return {name,style,faction:pick([...new Set(game('roster').map(e=>e.faction).filter(Boolean)),'Independent','Independent']),season:1+Math.floor(Math.random()*4),
+    desc:`${pick(traits)} ${style} from ${pick(places)} who ${pick(goals)}.`,accent:randomColor(62),color:randomColor(24),
+    stats:{speed:round(rand(2.9,4.5)),power:round(rand(.92,1.32)),reach:Math.round(rand(112,140)),maxHp:100,artHeight:Math.round(rand(192,214))}};
+}
+function skillPool(){
+  const all=[...game('seasonThreeFighters'),...game('seasonFourFighters'),...game('newChallengers')].flatMap(f=>f.skills??[]);
+  return all.filter(s=>!s.morph&&!s.giant&&!s.heal&&!s.awaken);
+}
+function randomSkills(c){
+  const pool=skillPool();
+  const skills=[0,1].map(()=>{const base=clone(pick(pool));return {name:pick(adjectives)+' '+pick(nouns),effect:pick(effects),base};});
+  return {skills,projectile:{label:pick(adjectives)+' '+pick(nouns),shape:pick(shapes),color:c.accent??randomColor(),speed:Math.round(rand(9,15))}};
+}
+function randomCostumes(){
+  return [{name:'Original'},...[0,1].map(()=>({name:pick(costumeWords[0])+' '+pick(costumeWords[1]),hue:Math.round(rand(40,320))-180,saturate:round(rand(.8,1.3)),brightness:round(rand(.85,1.1))}))];
+}
+function randomStory(c){
+  const n=c.name?c.name[0]+c.name.slice(1).toLowerCase():'They';
+  return {story:{title:'The '+pick(adjectives)+' '+pick(nouns),biography:`${n} is ${(c.desc||pick(traits)+' fighter').replace(/^A /,'a ').replace(/\.$/,'')}.`,
+    opening:`When Genesis cracks open again, ${n} ${pick(goals)} and follows the trail into the season’s war.`,
+    epilogueTitle:n+' Moves On',epilogue:`With the fighting done, ${n} ${pick(['returns home with new scars','vanishes into the next gate','finally rests','keeps watch over the broken gate','joins the Ciphers for good'])}.`},
+    intro:sample(introPool,3).map(l=>fmt(l,c)),win:sample(winPool,5).map(l=>fmt(l,c)),loss:sample(lossPool,5).map(l=>fmt(l,c))};
+}
+function randomCharacter(){
+  const c=blankCharacter();
+  Object.assign(c,randomInfo(c));
+  const artChoices=fighters.filter(f=>!customIds().has(f.id)&&actionFramesOf({custom:true,art:f.id}).length>=6).map(f=>f.id);
+  c.art=pick(artChoices);c.tint=randomTint();c.tintOn=true;
+  Object.assign(c,randomSkills(c),randomStory(c));
+  c.costumes=randomCostumes();
+  c.voice=pick([{kind:'male',f0:Math.round(rand(95,160))},{kind:'female',f0:Math.round(rand(200,260))},{kind:'elder',f0:104}]);
+  return c;
+}
+
+// =====================================================================
+// VOICES
+// =====================================================================
+const voiceSliders=[
+  ['rate','Pitch','Higher or lower voice (also slightly faster or slower).',.7,1.35,.01,v=>Math.round((v-1)*100)+'%'],
+  ['low','Chest / bass','Warmth around 220 Hz.',-10,10,.5,v=>v+' dB'],
+  ['mid','Mid boost','Nasal or biting colour.',-8,8,.5,v=>v+' dB'],
+  ['midF','Mid position','Where the mid boost sits.',600,3500,50,v=>v+' Hz'],
+  ['high','Treble','Brightness above 4 kHz.',-10,10,.5,v=>v+' dB'],
+  ['tremble','Tremble','Shaky, aged voice.',0,.35,.01,v=>v.toFixed(2)],
+  ['level','Loudness','Volume of this fighter’s voice.',.4,1.6,.05,v=>Math.round(v*100)+'%']
+];
+let voiceIndex=0, voiceDraft={}, voiceLoaded={}, audioReady=false, voiceLine='all', speechAuto={};
+const lineNames={attack:'Attack',pain:'Pain',ko:'KO',super:'Super shout'};
+const speechSliders=[
+  ['speechPitch','Super name pitch','Pitch of the spoken super name.',.5,1.8,.01,v=>v.toFixed(2)],
+  ['speechRate','Super name speed','How fast the super name is spoken.',.6,1.6,.01,v=>v.toFixed(2)+'×']
+];
+const fakeFighter=id=>({id,index:id,x:480,costume:0,alternate:false,hp:100});
+function ensureAudio(){if(audioReady) return;game('prefs.music=0;audioUnlock();music?.pause?.();');audioReady=true;}
+function withoutEdits(id,fn){
+  const edits=game('voiceEdits'), saved=edits[id];delete edits[id];
+  try{return fn();}finally{if(saved) edits[id]=saved;}
+}
+function voiceAuto(id){
+  return withoutEdits(id,()=>{
+    const f=fakeFighter(id), style=game('voiceStyle')(f), actor=game('voiceActor')(f,game('voiceProfile')(f));
+    return {actor,rate:round(style.rate,3),low:style.tone.low,mid:style.tone.mid,midF:style.tone.midF??1800,high:style.tone.high,tremble:style.elder?.12:0,level:style.tone.low>4?.85:1};
+  });
+}
+function voiceList(){
+  $('voiceList').replaceChildren(...fighters.map((f,i)=>el('button',{onclick:()=>{if(!dirty.voices||confirm('Discard unsaved voice changes?')) showVoice(i);}},el('span',{textContent:f.name}),el('span',{className:'tag',textContent:game('voiceEdits')[f.id]?'tuned':''}))));
+  [...$('voiceList').children].forEach((b,k)=>b.setAttribute('aria-current',k===voiceIndex));
+}
+function showVoice(i){
+  voiceIndex=i;
+  const f=fighters[i], saved=game('voiceEdits')[f.id];
+  voiceDraft={...voiceAuto(f.id),...clone(saved??{})};voiceDraft.lines??={};
+  voiceLoaded=clone(voiceDraft);
+  loadSuperDraft(f.id);
+  speechAuto=withoutEdits(f.id,()=>{const s=game('fighterSpeech')(fakeFighter(f.id),game('voiceProfile')(fakeFighter(f.id)));return {speechPitch:round(s.pitch),speechRate:round(s.rate)};});
+  voiceList();
+  $('voiceName').textContent=f.name;
+  $('voiceSub').textContent=(game('voiceProfiles')[f.id]?.kind??'male')+(saved?' · tuned by you':' · automatic voice');
+  $('voiceCompare').replaceChildren(...fighters.filter((_,k)=>k!==i).map(o=>el('option',{value:o.id,textContent:o.name})));
+  selectVoiceLine(voiceLine,false);
+  setDirty('voices',0,'voiceCount');
+}
+function lineValue(key){
+  const own=voiceLine!=='all'?voiceDraft.lines[voiceLine]?.[key]:undefined;
+  return own??voiceDraft[key]??speechAuto[key];
+}
+function selectVoiceLine(line,play=true){
+  voiceLine=line;
+  document.querySelectorAll('#voiceLines button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.line===line));
+  $('voiceLineHelp').textContent=line==='all'?'These settings shape every line. Pick a line to fine-tune just that one.':
+    'Changes here apply only to the '+lineNames[line]+' line. Gold “own” marks a setting that differs from All lines.';
+  renderVoiceControls();renderSuperPanel();
+  if(play&&line!=='all') playLine(line);
+}
+function renderVoiceControls(){
+  const lineEdit=voiceLine==='all'?null:(voiceDraft.lines[voiceLine]??{});
+  const own=key=>lineEdit&&lineEdit[key]!==undefined?el('span',{className:'own',textContent:' own'}):null;
+  const ctls=[];
+  if(voiceLine==='all'){
+    const actors=['male-1','male-2','male-3','male-4','female-1','female-2','female-3','monster'];
+    const sel=el('select',{},...actors.map(a=>el('option',{value:a,textContent:a})));sel.value=voiceDraft.actor;
+    sel.onchange=()=>{voiceDraft.actor=sel.value;voiceChanged();};
+    ctls.push(el('div',{className:'ctl'},el('label',{},'Voice set'),el('p',{textContent:'Which recorded voice this fighter uses.'}),sel));
+  }
+  const usesLiveSpeech=voiceLine==='super'&&Object.values(superDraft).some(d=>!d.rendered);
+  const sliders=[...voiceSliders,...(usesLiveSpeech?speechSliders:[])];
+  for(const [key,label,help,min,max,step,fmt] of sliders){
+    const value=lineValue(key);
+    const input=el('input',{type:'range',min,max,step,value});
+    const out=el('output',{textContent:fmt(+value)});
+    input.oninput=()=>{
+      if(voiceLine==='all') voiceDraft[key]=+input.value;
+      else voiceDraft.lines[voiceLine]={...voiceDraft.lines[voiceLine],[key]:+input.value};
+      out.textContent=fmt(+input.value);
+    };
+    input.onchange=()=>{voiceChanged();renderVoiceControls();};
+    ctls.push(el('div',{className:'ctl'},el('label',{},el('span',{},label,own(key)),out),el('p',{textContent:help}),input));
+  }
+  if(lineEdit&&Object.keys(lineEdit).length) ctls.push(el('div',{className:'ctl'},el('label',{},'This line'),el('p',{textContent:'Go back to the All lines settings for '+lineNames[voiceLine]+'.'}),
+    el('button',{className:'act',textContent:'Reset '+lineNames[voiceLine],onclick:()=>{delete voiceDraft.lines[voiceLine];voiceChanged();renderVoiceControls();}})));
+  $('voiceControls').replaceChildren(...ctls);
+}
+// ----- super names as audio files -----
+let sayVoices=[], superDraft={};
+const malePicks=['Daniel','Eddy (English (US))','Reed (English (US))','Rocko (English (US))','Rishi','Aman','Reed (English (UK))','Eddy (English (UK))','Rocko (English (UK))'];
+const femalePicks=['Samantha','Karen','Moira','Tessa','Flo (English (US))','Sandy (English (US))','Shelley (English (US))','Tara','Flo (English (UK))','Shelley (English (UK))','Sandy (English (UK))'];
+function autoSpeech(id){
+  const kind=game('voiceProfiles')[id]?.kind??'male';
+  const available=new Set(sayVoices.map(v=>v.name));
+  if(kind==='elder') return {voice:available.has('Grandpa (English (US))')?'Grandpa (English (US))':'Daniel',rate:185};
+  const pool=(kind==='female'?femalePicks:malePicks).filter(v=>available.has(v));
+  const same=fighters.filter(f=>((game('voiceProfiles')[f.id]?.kind??'male')==='female')===(kind==='female')&&(game('voiceProfiles')[f.id]?.kind)!=='elder');
+  const index=Math.max(0,same.findIndex(f=>f.id===id));
+  return {voice:pool[index%pool.length]??sayVoices[0]?.name,rate:kind==='monster'?175:210};
+}
+function superNames(id){
+  const f=fakeFighter(id);
+  return [1,2].map(slot=>{const sk=slot===1?game('signatureSupers')[id]:game('secondSupers')[id];return sk?.name??(slot===1?game('superMoveName')(f,1):null);});
+}
+function loadSuperDraft(id){
+  const clips=game('superClips')[id]??{}, auto=autoSpeech(id);
+  superDraft={};
+  superNames(id).forEach((name,i)=>{if(name) superDraft[i+1]={text:name,voice:clips[i+1]?.voice??auto.voice,rate:clips[i+1]?.rate??auto.rate,
+    rendered:!!clips[i+1],stale:!!clips[i+1]&&clips[i+1].text!==name};});
+}
+async function previewSuper(slot){
+  ensureAudio();
+  const d=superDraft[slot];
+  const response=await fetch('/api/super-preview',{method:'POST',body:JSON.stringify({text:d.text,voice:d.voice,rate:d.rate})});
+  if(!response.ok) return flash('voiceCount',(await response.json()).error??'Could not render','bad');
+  const buffer=await game('audio').decodeAudioData(await response.arrayBuffer());
+  const me=fighters[voiceIndex].id, edits=game('voiceEdits'), saved=edits[me];
+  edits[me]=savedVoice();
+  game('playVoiceBuffer')(fakeFighter(me),buffer,{level:1.1,line:'super'});
+  if(saved) edits[me]=saved; else delete edits[me];
+}
+async function renderSupers(items,label){
+  flash('voiceCount',label);
+  const {status,data}=await post('/api/supers',{items});
+  if(status!==200) return flash('voiceCount',data.error??'Rendering failed','bad'),false;
+  // Use the new files right away in this page too.
+  const clips=game('superClips');
+  for(const item of items){
+    (clips[item.fighter]??={})[item.slot]={voice:item.voice,rate:item.rate,text:item.text,rev:Date.now()};
+    game('voiceBuffers').delete('supers/'+item.fighter+'-'+item.slot);
+  }
+  flash('voiceCount','Rendered '+data.rendered+' super name'+(data.rendered>1?'s':'')+' to audio files.','ok');
+  return true;
+}
+function renderSuperPanel(){
+  const panel=$('superPanel');
+  if(voiceLine!=='super'){panel.replaceChildren();return;}
+  const id=fighters[voiceIndex].id;
+  const rows=Object.entries(superDraft).map(([slot,d])=>{
+    const sel=el('select',{},...sayVoices.map(v=>el('option',{value:v.name,textContent:v.name+' · '+v.lang.slice(3)})));sel.value=d.voice;
+    sel.onchange=()=>{d.voice=sel.value;previewSuper(slot);};
+    const speed=el('input',{type:'range',min:140,max:290,step:5,value:d.rate});
+    const out=el('output',{textContent:d.rate+' wpm'});
+    speed.oninput=()=>{d.rate=+speed.value;out.textContent=d.rate+' wpm';};speed.onchange=()=>previewSuper(slot);
+    return el('div',{className:'ctl'},el('label',{},'Super '+slot+': “'+d.text+'”'),
+      el('p',{className:d.stale?'warn':'',textContent:d.stale?'The name changed since this was rendered — render again.':d.rendered?'Saved as an audio file.':'Not rendered yet — the game uses live speech.'}),
+      el('label',{className:'sub',style:'margin:6px 0 2px;font-weight:400;font-size:12px'},'Speaking voice'),sel,
+      el('label',{className:'sub',style:'margin:6px 0 2px;font-weight:400;font-size:12px'},'Speed ',out),speed,
+      el('div',{className:'row'},el('button',{className:'act small',textContent:'▶ Preview',onclick:()=>previewSuper(slot)})));
+  });
+  panel.replaceChildren(el('div',{className:'section'},'Super name audio'),
+    el('p',{className:'sub',textContent:'Super names are rendered with a Mac voice into audio files, then played with this fighter’s Super shout settings below (pitch, chest, treble, tremble, loudness).'}),
+    el('div',{className:'grid'},...rows),
+    el('div',{className:'row'},
+      el('button',{className:'act primary',textContent:'Render '+fighters[voiceIndex].name+'’s super names',onclick:async()=>{
+        if(await renderSupers(Object.entries(superDraft).map(([slot,d])=>({fighter:id,slot:+slot,text:d.text,voice:d.voice,rate:d.rate})),'Rendering…')){loadSuperDraft(id);renderSuperPanel();}}}),
+      el('button',{className:'act',textContent:'Render all fighters',onclick:async()=>{
+        if(!confirm('Render the super names of all '+fighters.length+' fighters? Fighters already rendered keep their chosen voice; the rest get one automatically. This takes about a minute.')) return;
+        const items=fighters.flatMap(f=>{const clips=game('superClips')[f.id]??{}, auto=autoSpeech(f.id);
+          return superNames(f.id).map((text,i)=>text&&{fighter:f.id,slot:i+1,text,voice:clips[i+1]?.voice??auto.voice,rate:clips[i+1]?.rate??auto.rate}).filter(Boolean);});
+        if(await renderSupers(items,'Rendering '+items.length+' super names… about a minute.')){loadSuperDraft(id);renderSuperPanel();}}})));
+}
+function voiceChanged(){
+  setDirty('voices',JSON.stringify(voiceDraft)!==JSON.stringify(voiceLoaded)?1:0,'voiceCount');
+  playLine(voiceLine==='all'?'attack':voiceLine);
+}
+function savedVoice(){
+  const out={...voiceDraft};
+  out.lines=Object.fromEntries(Object.entries(voiceDraft.lines).filter(([,v])=>Object.keys(v).length));
+  if(!Object.keys(out.lines).length) delete out.lines;
+  return out;
+}
+function playLine(line,id=null){
+  ensureAudio();
+  const own=!id, me=fighters[voiceIndex].id;id??=me;
+  const edits=game('voiceEdits'), saved=edits[me];
+  if(own) edits[me]=savedVoice();
+  const f=fakeFighter(id);
+  if(line==='super') game('voiceSuper')(f,game('superMoveName')(f,1),1);
+  else game('playVoice')(f,line,{level:line==='ko'?1.2:1});
+  if(own){if(saved) edits[me]=saved; else delete edits[me];}
+}
+document.querySelectorAll('#voiceLines button').forEach(b=>b.onclick=()=>selectVoiceLine(b.dataset.line));
+$('voiceCompareAttack').onclick=()=>playLine('attack',$('voiceCompare').value);
+$('voiceComparePain').onclick=()=>playLine('pain',$('voiceCompare').value);
+$('voiceSave').onclick=async()=>{
+  const f=fighters[voiceIndex], edit=savedVoice();
+  const {status,data}=await post('/api/voice',{fighter:f.id,edit});
+  if(status!==200) return flash('voiceCount',data.error,'bad');
+  game('voiceEdits')[f.id]=edit;voiceLoaded=clone(voiceDraft);
+  setDirty('voices',0,'voiceCount');voiceList();
+  flash('voiceCount','Saved. The game uses this voice from its next load.','ok');
+};
+$('voiceDiscard').onclick=()=>showVoice(voiceIndex);
+$('voiceReset').onclick=async()=>{
+  const f=fighters[voiceIndex];
+  await post('/api/voice',{fighter:f.id,edit:'reset'});
+  delete game('voiceEdits')[f.id];showVoice(voiceIndex);
+  flash('voiceCount','Back to the automatic voice.','ok');
+};
+addEventListener('keydown',e=>{
+  if(!$('voicesView').classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range') return;
+  const line={a:'attack',p:'pain',k:'ko',s:'super'}[e.key.toLowerCase()];
+  if(line){e.preventDefault();selectVoiceLine(line);}
+});
+
+// =====================================================================
+// STAGED TEXT FIELDS (skill names, map names)
+// =====================================================================
+function stagedInput(store,view,label,get,apply){
+  const original=get()??'';
+  const input=el('input',{type:'text',value:original,disabled:!original});
+  input.oninput=()=>{
+    input.classList.toggle('changed',input.value!==original);
+    if(input.value!==original&&input.value.trim()) store.set(input,{old:original,value:input.value,apply}); else store.delete(input);
+    setDirty(view,store.size,label);
+  };
+  return input;
+}
+async function saveStaged(store,view,label){
+  if(!store.size) return flash(label,'Nothing to save.');
+  try{
+    for(const [input,{old,value,apply}] of [...store]){
+      await replaceText(old,value);
+      apply(value);store.delete(input);input.classList.remove('changed');
+    }
+    setDirty(view,0,label);flash(label,'Saved. The game uses the new names from its next load.','ok');
+  }catch(error){setDirty(view,store.size,label);flash(label,error.message,'bad');}
+}
+const skillChanges=new Map(), mapChanges=new Map();
+function buildSkills(){
+  const sig=game('signatureSupers'), second=game('secondSupers'), shots=game('projectilesByFighter'), custom=customIds();
+  const rows=fighters.filter(f=>!custom.has(f.id)).map(f=>{
+    const tr=el('tr',{},el('td',{textContent:f.name}),
+      el('td',{},stagedInput(skillChanges,'skills','skillCount',()=>sig[f.id]?.name,v=>sig[f.id].name=v)),
+      el('td',{},stagedInput(skillChanges,'skills','skillCount',()=>second[f.id]?.name,v=>second[f.id].name=v)),
+      el('td',{},stagedInput(skillChanges,'skills','skillCount',()=>shots[f.id]?.label,v=>shots[f.id].label=v)));
+    tr.dataset.search=(f.name+' '+(sig[f.id]?.name??'')+' '+(second[f.id]?.name??'')+' '+(shots[f.id]?.label??'')).toLowerCase();
+    return tr;
+  });
+  $('skillRows').replaceChildren(...rows,...(custom.size?[el('tr',{},el('td',{colSpan:4,className:'sub',textContent:'Skills of characters you made are edited in the Characters tab.'}))]:[]));
+  $('skillSearch').oninput=e=>{const q=e.target.value.toLowerCase();rows.forEach(r=>r.hidden=!r.dataset.search.includes(q));};
+  const special=[['Tag team super',()=>game('teamSuper').name,v=>game('teamSuper').name=v],['Tyrone demon morph',()=>game('tyroneMorph').name,v=>game('tyroneMorph').name=v]];
+  try{game('vankovMegaSkills').forEach((s,i)=>special.push(['Vankov mega skill '+(i+1),()=>s.name,v=>s.name=v]));}catch{}
+  $('specialRows').replaceChildren(...special.map(([label,get,set])=>el('tr',{},el('td',{textContent:label,style:'width:220px'}),el('td',{},stagedInput(skillChanges,'skills','skillCount',get,set)))));
+}
+$('skillSave').onclick=()=>saveStaged(skillChanges,'skills','skillCount');
+$('skillDiscard').onclick=()=>{skillChanges.clear();setDirty('skills',0,'skillCount');buildSkills();};
+function buildMaps(){
+  const catalog=game('arenaCatalog'), usage={};
+  const note=(arena,where)=>(usage[arena]??=new Set()).add(where);
+  const scan=(value,where)=>{if(typeof value==='string'){if(arenaIds.has(value)) note(value,where);}else if(value&&typeof value==='object') for(const v of Object.values(value)) scan(v,where);};
+  for(const [season,stages] of Object.entries(game('campaignScenes'))) scan(stages,'Season '+season+' story');
+  scan(game('ifritStoryStages'),'Season 3 story');scan(game('zigStages'),'Season 4 story');
+  $('mapGrid').replaceChildren(...catalog.map(entry=>{
+    const [asset,name,scale]=entry;
+    const src='/assets/'+asset+(/^(earth|shiva|ifrit|zig)-/.test(asset)?'.jpg':'.png');
+    const img=el('img',{src,alt:name,loading:'lazy'});
+    img.onclick=()=>{const d=$('lightbox');d.querySelector('img').src=src;d.querySelector('p').textContent=entry[1]+' · '+asset;d.showModal();};
+    return el('div',{className:'map'},img,el('div',{},stagedInput(mapChanges,'maps','mapCount',()=>name,v=>entry[1]=v),
+      el('small',{textContent:asset+(scale?' · floor scale '+scale:'')}),
+      el('small',{textContent:usage[asset]?'Used in: '+[...usage[asset]].join(', '):'Versus mode only'})));
+  }));
+}
+$('mapSave').onclick=()=>saveStaged(mapChanges,'maps','mapCount');
+$('mapDiscard').onclick=()=>{mapChanges.clear();setDirty('maps',0,'mapCount');buildMaps();};
+$('lightbox').onclick=()=>$('lightbox').close();
+
+// =====================================================================
+// BATTLE — story enemies per season and per character
+// =====================================================================
+let battleDraft={}, battleLoaded={};
+function seasonOptions(){
+  return game('storySeasonNumbers').map(n=>[String(n),'Season '+n+' · '+(game('seasonStories')[n]?.world??'')]);
+}
+function stageInfo(season,level){
+  const stages=season===3?game('ifritStoryStages'):season===4?game('zigStages'):game('campaignScenes')[season];
+  const stage=stages[level];
+  const arena=stage?.arena??stage?.[0];
+  return {title:stage?.title??stage?.[1]??'',arena:game('arenaCatalog').find(([a])=>a===arena)?.[1]??arena??''};
+}
+function battleKey(){return [$('battleSeason').value,$('battleFighter').value];}
+function loadBattle(){
+  const [season,who]=battleKey();
+  const routes=game('storyRouteEdits')[season]??{};
+  battleLoaded=clone(routes[who]??{});battleDraft=clone(battleLoaded);
+  renderBattle();setDirty('battle',0,'battleCount');
+}
+function renderBattle(){
+  const [season,who]=battleKey(), s=+season;
+  const routes=game('storyRouteEdits')[season]??{}, defaults=game('storyStageOpponents')[season];
+  const bosses=game('storyBosses')[season];
+  const rows=[];
+  for(let level=0;level<10;level++){
+    const info=stageInfo(s,level);
+    const boss=bosses.find(b=>b.level===level);
+    const head=el('div',{},el('h4',{textContent:'Level '+(level+1)}),el('small',{textContent:info.title}),el('small',{textContent:info.arena}));
+    if(boss){
+      rows.push(el('div',{className:'level boss'},head,el('div',{},el('b',{textContent:'Boss'}),el('small',{textContent:'Fixed story fight'})),
+        el('div',{className:'chips'},el('span',{className:'chip',style:'padding-right:10px'},fighterName(boss.id)))));
+      continue;
+    }
+    const own=battleDraft[level];
+    const inherited=who!=='*'?routes['*']?.[level]:null;
+    const list=own??inherited??defaults[level];
+    const source=own?(who==='*'?'Set for all stories':'Set for this story'):inherited?'From “All characters”':'Built-in';
+    const chips=el('div',{className:'chips'},...list.map(id=>el('span',{className:'chip'},fighterName(id),
+      el('button',{title:'Remove',textContent:'✕',onclick:()=>{const next=list.filter(x=>x!==id);if(!next.length) return alert('Each level needs at least one enemy.');battleDraft[level]=next;battleChanged();}}))));
+    const add=el('select',{},el('option',{value:'',textContent:'+ Add enemy'}),...fighterOptions(list).map(([v,t])=>el('option',{value:v,textContent:t})));
+    add.onchange=()=>{if(add.value){battleDraft[level]=[...list,add.value];battleChanged();}};
+    chips.append(add);
+    if(own) chips.append(el('button',{className:'act small',textContent:'Use '+(who==='*'||!inherited?'built-in':'“All characters”'),onclick:()=>{delete battleDraft[level];battleChanged();}}));
+    const onlyPlayer=who!=='*'&&list.length===1&&list[0]===who;
+    rows.push(el('div',{className:'level'},head,el('div',{},el('span',{className:'source'+(own?' mine':''),textContent:source}),
+      onlyPlayer?el('small',{className:'warn',textContent:'Only the player themself — the game will use the built-in list.'}):null),chips));
+  }
+  $('battleLevels').replaceChildren(...rows);
+  $('battleNote').textContent=who==='*'?'Changes apply to every character’s story unless that character has their own list.':'Changes apply only when playing this character’s story.';
+}
+function battleChanged(){setDirty('battle',JSON.stringify(battleDraft)!==JSON.stringify(battleLoaded)?1:0,'battleCount');renderBattle();}
+function buildBattle(){
+  $('battleSeason').replaceChildren(...seasonOptions().map(([v,t])=>el('option',{value:v,textContent:t})));
+  $('battleFighter').replaceChildren(el('option',{value:'*',textContent:'All characters (default)'}),...fighters.map(f=>el('option',{value:f.id,textContent:f.name})));
+  let last=battleKey();
+  const change=e=>{if(dirty.battle&&!confirm('Discard unsaved battle changes?')){[$('battleSeason').value,$('battleFighter').value]=last;return;}last=battleKey();loadBattle();};
+  $('battleSeason').onchange=change;$('battleFighter').onchange=change;
+  loadBattle();
+}
+$('battleSave').onclick=async()=>{
+  const [season,who]=battleKey();
+  const {status,data}=await post('/api/routes',{season,fighter:who,levels:Object.keys(battleDraft).length?battleDraft:'reset'});
+  if(status!==200) return flash('battleCount',data.error,'bad');
+  const routes=game('storyRouteEdits');
+  routes[season]??={};
+  if(Object.keys(battleDraft).length) routes[season][who]=clone(battleDraft); else delete routes[season][who];
+  battleLoaded=clone(battleDraft);setDirty('battle',0,'battleCount');renderBattle();
+  flash('battleCount','Saved. New story runs use these enemies.','ok');
+};
+$('battleDiscard').onclick=loadBattle;
+$('battleReset').onclick=()=>{battleDraft={};battleChanged();};
+
+// =====================================================================
+// SEASONS — new story seasons (5 and up)
+// =====================================================================
+let season=null, seasonLoaded=null;
+const builtInSeasons=[1,2,3,4];
+function musicOptions(){
+  const files=new Map();
+  const add=v=>{if(v&&typeof v==='object'){if(v.file&&!files.has(v.file)) files.set(v.file,v.name??v.file);else for(const x of Object.values(v)) if(x&&typeof x==='object') add(x);}};
+  for(const name of ['seasonThemes','fighterThemes','menuThemes','bossThemeArrangements']) try{add(game(name));}catch{}
+  return [...files].map(([file,name])=>[file,name+' ('+file+')']).sort((a,b)=>a[1].localeCompare(b[1]));
+}
+const arenaOptions=()=>game('arenaCatalog').map(([a,n])=>[a,n]);
+function seasonList(){
+  const custom=game('customSeasons');
+  $('seasonList').replaceChildren(el('h3',{textContent:'Built-in'}),...builtInSeasons.map(n=>seasonButton(n,game('seasonStories')[n].title,'built-in')),
+    el('h3',{textContent:'Your seasons'}),...(custom.length?custom.map(c=>seasonButton(c.number,c.title,'new')):[el('p',{className:'sub',style:'margin:6px',textContent:'None yet.'})]));
+}
+function seasonButton(n,title,tag){
+  const b=el('button',{onclick:()=>{if(!dirty.seasons||confirm('Discard unsaved season changes?')) openSeason(n);}},el('span',{textContent:n+' · '+title}),el('span',{className:'tag',textContent:tag}));
+  b.setAttribute('aria-current',season?.number===n);
+  return b;
+}
+function blankStage(level){return {arena:'colledo-turbine',title:'Stage '+(level+1),note:'',intro:['',''],win:['',''],loss:['',''],enemies:[]};}
+function nextSeasonNumber(){return Math.max(4,...game('customSeasons').map(c=>c.number))+1;}
+function blankSeason(){
+  return {isNew:true,number:nextSeasonNumber(),title:'',world:'',accent:'#ffd27d',background:'colledo-turbine',music:'overworld',
+    opening:['',''],chapters:[['',''],['',''],['',''],['','']],ending:{title:'',paragraphs:['']},arrival:'In this route, {name} answers the call and joins the fight.',
+    bosses:[{level:4,id:'tyrone',hp:115},{level:9,id:'vankov',hp:122}],stages:Array.from({length:10},(_,i)=>blankStage(i))};
+}
+function openSeason(n){
+  const custom=game('customSeasons').find(c=>c.number===n);
+  season=custom?{...clone(custom),isNew:false}:{number:n,builtIn:true};
+  seasonLoaded=clone(season);
+  renderSeason();seasonChanged();seasonList();
+  if($('seasonsView').classList.contains('on')) history.replaceState(null,'','#seasons/'+n);
+}
+function openNewSeason(data){season=data;seasonLoaded=clone(blankSeason());renderSeason();seasonChanged();seasonList();}
+function seasonChanged(){
+  const count=!season.builtIn&&JSON.stringify(season)!==JSON.stringify(seasonLoaded)?1:0;
+  setDirty('seasons',count,'seasonCount');
+  if(count&&season.isNew) $('seasonCount').textContent='Not in the game yet — press Save to add Season '+season.number;
+  $('seasonDelete').hidden=!!(season.builtIn||season.isNew);
+  $('seasonSave').disabled=$('seasonDiscard').disabled=!!season.builtIn;
+}
+// Small field builders bound to the season object.
+function sText(label,get,set,{area=false,help=''}={}){
+  const input=area?el('textarea',{value:get()??''}):el('input',{type:'text',value:get()??''});
+  input.oninput=()=>{set(input.value);seasonChanged();};
+  return el('div',{className:'ctl'+(area?' wide':'')},el('label',{},label),help?el('p',{textContent:help}):null,input);
+}
+function sSelect(label,options,get,set,help=''){
+  const sel=el('select',{},...options.map(([v,t])=>el('option',{value:v,textContent:t})));sel.value=get();
+  sel.onchange=()=>{set(sel.value);seasonChanged();renderSeason();};
+  return el('div',{className:'ctl'},el('label',{},label),help?el('p',{textContent:help}):null,sel);
+}
+function sList(label,list,{area=true,make=()=>''}={}){
+  const box=el('div',{className:'ctl wide'},el('label',{},label,el('button',{className:'act small',textContent:'+ Add',onclick:()=>{list.push(make());seasonChanged();renderSeason();}})));
+  list.forEach((value,i)=>{
+    const input=area?el('textarea',{value}):el('input',{type:'text',value});
+    input.style.width='100%';
+    input.oninput=()=>{list[i]=input.value;seasonChanged();};
+    box.append(el('div',{style:'display:grid;grid-template-columns:1fr auto;gap:6px;margin:4px 0'},input,
+      el('button',{className:'act small',textContent:'✕',onclick:()=>{list.splice(i,1);seasonChanged();renderSeason();}})));
+  });
+  return box;
+}
+function linePair(label,pair){
+  const [a,b]=[0,1].map(i=>{const input=el('input',{type:'text',value:pair[i]??'',placeholder:i?'Rival says…':'Player says…'});input.oninput=()=>{pair[i]=input.value;seasonChanged();};return input;});
+  return el('div',{},el('label',{className:'sub',style:'margin:0;display:block;font-size:12px',textContent:label}),el('div',{className:'pair'},a,b));
+}
+function renderSeason(){
+  const s=season, main=$('seasonMain');
+  if(s.builtIn){
+    const story=game('seasonStories')[s.number], bosses=game('storyBosses')[s.number];
+    main.replaceChildren(el('h2',{textContent:'Season '+s.number+' · '+story.title}),el('div',{className:'sub',textContent:story.world+' · built-in season'}),
+      el('p',{textContent:'Built-in seasons are edited in place: their text in the Stories tab (Season summaries, stages, notes) and their enemies in the Battle tab.'}),
+      el('div',{className:'row'},el('button',{className:'act',textContent:'Open in Stories',onclick:()=>{showView('stories');showStory('seasonStories');}}),
+        el('button',{className:'act',textContent:'Open in Battle',onclick:()=>{showView('battle');$('battleSeason').value=String(s.number);$('battleSeason').onchange();}})),
+      el('div',{className:'section'},'Bosses'),el('p',{textContent:bosses.map(b=>'Level '+(b.level+1)+': '+fighterName(b.id)).join(' · ')}),
+      el('div',{className:'section'},'Chapters'),...story.chapters.map(([t,x])=>el('p',{},el('b',{textContent:t+'. '}),x)));
+    return;
+  }
+  const parts=[el('h2',{textContent:'Season '+s.number+(s.title?' · '+s.title:'')}),
+    el('div',{className:'sub',textContent:s.isNew?'New season — not in the game until you press Save.':'Season you made. It appears in Story mode, the story library and the roster filter.'})];
+  parts.push(el('div',{className:'section'},'Season',el('button',{className:'act small',textContent:'🎲 Randomize text',onclick:()=>{Object.assign(season,randomSeasonText(season));seasonChanged();renderSeason();}})));
+  const accent=el('input',{type:'color',value:s.accent});accent.oninput=()=>{s.accent=accent.value;seasonChanged();};
+  parts.push(el('div',{className:'grid'},
+    sText('Title',()=>s.title,v=>s.title=v,{help:'Shown in the story library and menus.'}),
+    sText('World',()=>s.world,v=>s.world=v,{help:'Where the season takes place.'}),
+    el('div',{className:'ctl'},el('label',{},'Accent colour'),el('p',{textContent:'Story library highlight colour.'}),accent),
+    el('div',{className:'ctl'},el('label',{},'Background'),el('p',{textContent:'Story pages show this map.'}),
+      (()=>{const sel=el('select',{},...arenaOptions().map(([v,t])=>el('option',{value:v,textContent:t})));sel.value=s.background;sel.onchange=()=>{s.background=sel.value;seasonChanged();renderSeason();};return sel;})(),
+      el('img',{className:'thumb',src:'/'+game('arenaImage')(s.background)})),
+    sSelect('Story music',musicOptions(),()=>s.music,v=>s.music=v,'Plays on this season’s story pages.'),
+    sText('Guest arrival',()=>s.arrival,v=>s.arrival=v,{area:true,help:'Prologue for fighters from other seasons. {name} becomes the fighter’s name.'}),
+    sList('Opening (at least 2 paragraphs)',s.opening),
+    el('div',{className:'ctl wide'},el('label',{},'Chapters',el('button',{className:'act small',textContent:'+ Add chapter',onclick:()=>{s.chapters.push(['','']);seasonChanged();renderSeason();}})),
+      ...s.chapters.map((ch,i)=>{const t=el('input',{type:'text',value:ch[0],placeholder:'Chapter title'}),x=el('textarea',{value:ch[1],placeholder:'What happens'});
+        t.style.width=x.style.width='100%';t.oninput=()=>{ch[0]=t.value;seasonChanged();};x.oninput=()=>{ch[1]=x.value;seasonChanged();};
+        return el('div',{style:'display:grid;grid-template-columns:1fr auto;gap:6px;margin:6px 0'},el('div',{style:'display:grid;gap:4px'},t,x),
+          el('button',{className:'act small',textContent:'✕',onclick:()=>{s.chapters.splice(i,1);seasonChanged();renderSeason();}}));})),
+    sText('Ending title',()=>s.ending.title,v=>s.ending.title=v),
+    sList('Ending paragraphs',s.ending.paragraphs)));
+  // bosses
+  parts.push(el('div',{className:'section'},'Bosses'));
+  parts.push(el('div',{className:'grid'},...s.bosses.map(b=>{
+    const sel=el('select',{},...fighterOptions().map(([v,t])=>el('option',{value:v,textContent:t})));sel.value=b.id;
+    sel.onchange=()=>{b.id=sel.value;seasonChanged();renderSeason();};
+    const hp=el('input',{type:'number',min:80,max:160,value:b.hp});hp.oninput=()=>{b.hp=+hp.value;seasonChanged();};
+    return el('div',{className:'ctl'},el('label',{},'Level '+(b.level+1)+' boss'),el('p',{textContent:'Fixed fight. Health:'}),hp,sel);
+  })));
+  // stages
+  parts.push(el('div',{className:'section'},'Stages'));
+  s.stages.forEach((stage,level)=>{
+    const boss=s.bosses.find(b=>b.level===level);
+    const arena=el('select',{},...arenaOptions().map(([v,t])=>el('option',{value:v,textContent:t})));arena.value=stage.arena;
+    const img=el('img',{className:'thumb',src:'/'+game('arenaImage')(stage.arena)});
+    arena.onchange=()=>{stage.arena=arena.value;img.src='/'+game('arenaImage')(stage.arena);seasonChanged();};
+    let enemies;
+    if(boss) enemies=el('div',{},el('b',{textContent:'Boss: '+fighterName(boss.id)}));
+    else{
+      enemies=el('div',{className:'chips'},...stage.enemies.map(id=>el('span',{className:'chip'},fighterName(id),
+        el('button',{textContent:'✕',onclick:()=>{stage.enemies=stage.enemies.filter(x=>x!==id);seasonChanged();renderSeason();}}))));
+      const add=el('select',{},el('option',{value:'',textContent:'+ Add enemy'}),...fighterOptions(stage.enemies).map(([v,t])=>el('option',{value:v,textContent:t})));
+      add.onchange=()=>{if(add.value){stage.enemies.push(add.value);seasonChanged();renderSeason();}};
+      enemies.append(add);
+    }
+    const title=el('input',{type:'text',value:stage.title});title.oninput=()=>{stage.title=title.value;seasonChanged();};
+    const note=el('textarea',{value:stage.note,placeholder:'What is happening at this stage (shown before the fight)'});note.oninput=()=>{stage.note=note.value;seasonChanged();};
+    title.style.width=note.style.width='100%';
+    parts.push(el('div',{className:'stagecard'},el('h4',{},'Level '+(level+1),boss?el('span',{className:'source mine',textContent:'Boss stage'}):null),
+      el('div',{className:'grid'},
+        el('div',{},el('label',{className:'sub',style:'font-size:12px',textContent:'Map'}),arena,img),
+        el('div',{style:'display:grid;gap:8px;align-content:start'},el('label',{className:'sub',style:'margin:0;font-size:12px',textContent:'Stage title'}),title,note,
+          el('label',{className:'sub',style:'margin:0;font-size:12px',textContent:boss?'Opponent':'Possible enemies (one is picked)'}),enemies),
+        el('div',{style:'display:grid;gap:8px;align-content:start'},linePair('Before the fight',stage.intro),linePair('If the player wins',stage.win),linePair('If the player loses',stage.loss)))));
+  });
+  main.replaceChildren(...parts);
+}
+function validSeason(s){
+  if(!s.title.trim()) return 'Give the season a title.';
+  if(!s.world.trim()) return 'Give the season a world.';
+  const missing=s.stages.findIndex((stage,level)=>!s.bosses.some(b=>b.level===level)&&!stage.enemies.length);
+  if(missing>=0) return 'Level '+(missing+1)+' needs at least one enemy.';
+  if(s.opening.filter(p=>p.trim()).length<2) return 'Write at least two opening paragraphs.';
+  return null;
+}
+$('seasonSave').onclick=async()=>{
+  const s=season;if(s.builtIn) return;
+  const problem=validSeason(s);if(problem) return flash('seasonCount',problem,'bad');
+  const {isNew,...record}=clone(s);
+  record.opening=record.opening.filter(p=>p.trim());
+  record.ending.paragraphs=record.ending.paragraphs.filter(p=>p.trim());
+  record.chapters=record.chapters.filter(([t,x])=>t.trim()||x.trim());
+  const {status,data}=await post('/api/season',{season:record});
+  if(status!==200) return flash('seasonCount',data.error,'bad');
+  setDirty('seasons',0,'seasonCount');reloadTo('#seasons/'+s.number);
+};
+$('seasonDiscard').onclick=()=>{if(season.isNew) openNewSeason(blankSeason()); else openSeason(season.number);};
+$('seasonDelete').onclick=async()=>{
+  if(!confirm('Delete Season '+season.number+' · '+season.title+'? Characters set to this season keep it and will need a new one.')) return;
+  const {status,data}=await post('/api/season',{number:season.number,delete:true});
+  if(status!==200) return flash('seasonCount',data.error,'bad');
+  setDirty('seasons',0,'seasonCount');reloadTo('#seasons/1');
+};
+$('newSeason').onclick=()=>{if(!dirty.seasons||confirm('Discard unsaved season changes?')) openNewSeason(blankSeason());};
+$('randomSeason').onclick=()=>{if(!dirty.seasons||confirm('Discard unsaved season changes?')) openNewSeason(randomSeason());};
+// ----- random season -----
+const worldNames=['Vael','Orun','Kessra','Myrrh','Tolvar','Ashkar','Lumen','Drevik','Saphyr','Quorin'];
+const stageWords=[['Broken','Silent','Burning','Drowned','Hollow','Iron','Glass','Last','Sunken','Frozen'],['Gate','Market','Citadel','Harbor','Spire','Bridge','Chapel','Foundry','Garden','Throne']];
+const beatLines={
+  intro:[['You’re standing in my way.','Then move me.'],['This ends here.','Not for me.'],['I came for answers.','You’ll get bruises.'],['Let me through.','Earn it.']],
+  win:[['Stay down. It’s over.','Go… they’re waiting ahead.'],['That’s one more door open.','You don’t know what’s behind it.'],['Next.','This was only the start.']],
+  loss:[['I need a moment.','Turn back while you can.'],['Not yet…','Come back stronger.'],['I misjudged this place.','Everyone does.']]
+};
+function randomSeasonText(s){
+  const world=pick(worldNames), title='The '+pick(adjectives)+' '+pick(nouns);
+  return {world,title,
+    opening:[`A new crack opens in Genesis, and it leads to ${world}, a world nobody has mapped. Something there has been calling the fighters by name.`,
+      `Whoever answers will have to cross ten battlefields to reach the source of the call — and survive what is waiting at the end.`],
+    chapters:[0,1,2,3].map(i=>[pick(stageWords[0])+' '+pick(stageWords[1]),`Chapter ${i+1}: the fighters push deeper into ${world} and learn who opened the crack.`]),
+    ending:{title:'After '+title.replace(/^The /,''),paragraphs:[`The call goes silent. ${world} is quiet for the first time in years, and the crack in Genesis begins to close.`]},
+    arrival:`In this route, {name} follows the call into ${world} and joins the hunt for its source.`};
+}
+function randomSeason(){
+  const s=blankSeason();
+  Object.assign(s,randomSeasonText(s));
+  const arenas=game('arenaCatalog').map(([a])=>a);
+  s.background=pick(arenas);s.music=pick(musicOptions())[0];s.accent=randomColor(64);
+  const ids=fighters.map(f=>f.id);
+  const bossPool=['tyrone','vankov','azazel','enigma','gensys','asmodeus','shtrgoi','roj-demon','thazar'].filter(id=>fighterIds.has(id));
+  const [b1,b2]=sample(bossPool,2);
+  s.bosses=[{level:4,id:b1,hp:Math.round(rand(108,118))},{level:9,id:b2,hp:Math.round(rand(116,128))}];
+  s.stages=s.stages.map((stage,level)=>{
+    const boss=s.bosses.find(b=>b.level===level);
+    return {arena:pick(arenas),title:boss?'Showdown at the '+pick(stageWords[0])+' '+pick(stageWords[1]):pick(stageWords[0])+' '+pick(stageWords[1]),
+      note:boss?`${fighterName(boss.id)} is waiting. There is no way around this fight.`:`The trail leads deeper into ${s.world}. Someone is guarding the way forward.`,
+      intro:[...pick(beatLines.intro)],win:[...pick(beatLines.win)],loss:[...pick(beatLines.loss)],enemies:boss?[]:sample(ids.filter(id=>!bossPool.includes(id)),2+Math.floor(Math.random()*2))};
+  });
+  return s;
+}
+
+// =====================================================================
+// START
+// =====================================================================
+function waitForGame(){
+  return new Promise(resolve=>{
+    const check=()=>{
+      try{G=frame.contentWindow;if(G.eval('typeof roster!=="undefined"&&sprites.length===roster.length&&stages.length>0')) return resolve();}catch{}
+      setTimeout(check,250);
+    };
+    check();
+  });
+}
+waitForGame().then(async()=>{
+  const roster=game('roster');
+  fighters=roster.map((e,i)=>({id:e.id,name:e.name??e.id.toUpperCase(),season:e.season??1,rosterIndex:i}));
+  fighterIds=new Set(fighters.map(f=>f.id));
+  arenaIds=new Set(game('arenaCatalog').map(([a])=>a));
+  storyData=game('storyDatasets');
+  const sig=game('signatureSupers'), second=game('secondSupers');
+  effects=[...new Set([...Object.values(sig),...Object.values(second)].map(s=>s?.effect).filter(Boolean))].sort();
+  shapes=[...new Set(Object.values(game('projectilesByFighter')).map(p=>p.shape).filter(Boolean))].sort();
+  const tints=game('fighterTints'), edits=game('fighterLookEdits');
+  for(const [id,tint] of Object.entries(tints)) if(!edits[id]?.tint&&!customIds().has(id)){const {forms,...rest}=tint;builtInTints[id]=rest;}
+  drafts=await fetch('drafts.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
+  sayVoices=await fetch('/api/say-voices').then(r=>r.ok?r.json():[]).catch(()=>[]);
+  buildStoryList();showStory('seasonStories');
+  seasonList();
+  characterList();
+  showVoice(0);buildSkills();buildMaps();buildBattle();
+  const [view,id]=location.hash.slice(1).split('/');
+  if(view==='characters'&&fighterIds.has(id)) openCharacter(id); else openCharacter(fighters[0].id);
+  openSeason(view==='seasons'&&game('storySeasonNumbers').includes(+id)?+id:1);
+  if(view) showView(view);
+  $('loading').textContent=fighters.length+' fighters loaded';
+});
+</script>
+</html>

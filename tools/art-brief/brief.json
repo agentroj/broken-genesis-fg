@@ -1,0 +1,937 @@
+[
+ {
+  "id": "bryan",
+  "name": "Bryan",
+  "style": "strategist",
+  "description": "Technical reads and precise timing.",
+  "projectile": null,
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/bryan.jpg",
+  "needed": [
+   "jump",
+   "fall",
+   "hit",
+   "low"
+  ],
+  "optional": [
+   "walk-pass",
+   "super"
+  ]
+ },
+ {
+  "id": "jonneil",
+  "name": "Jonneil",
+  "style": "grappler",
+  "description": "Close combat and heavy throws.",
+  "projectile": null,
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/jonneil.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "ranelle",
+  "name": "Ranelle",
+  "style": "soldier",
+  "description": "Disciplined footwork and range.",
+  "projectile": "Gun shot",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/ranelle.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "yokan",
+  "name": "Yokan",
+  "style": "swordsman",
+  "description": "Wounded blade fighter with resolve.",
+  "projectile": null,
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/yokan.jpg",
+  "needed": [
+   "jump",
+   "fall",
+   "hit",
+   "low"
+  ],
+  "optional": [
+   "walk-pass",
+   "super"
+  ]
+ },
+ {
+  "id": "dice",
+  "name": "Dice",
+  "style": "shadowcraft",
+  "description": "Living shadows and tricky angles.",
+  "projectile": "Shadow",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/dice.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "roj",
+  "name": "Roj",
+  "style": "swordsman",
+  "description": "Measured duelist with lost memories.",
+  "projectile": "Holy Light",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/roj.jpg",
+  "needed": [
+   "jump",
+   "fall",
+   "hit",
+   "low"
+  ],
+  "optional": [
+   "walk-pass",
+   "super"
+  ]
+ },
+ {
+  "id": "hope",
+  "name": "Hope",
+  "style": "thief",
+  "description": "Fast hands and evasive movement.",
+  "projectile": "Shuriken",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/hope.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "miguel",
+  "name": "Miguel",
+  "style": "ranger",
+  "description": "Patient ranged pressure.",
+  "projectile": "Arrow",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/miguel.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "bennedic",
+  "name": "Bennedic",
+  "style": "cursed",
+  "description": "Warrior power with a dangerous edge.",
+  "projectile": null,
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/bennedic.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "fallan",
+  "name": "Fallan",
+  "style": "sorcerer",
+  "description": "Arcane control and punishing bursts.",
+  "projectile": "Elements",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/fallan.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "lynne",
+  "name": "Lynne",
+  "style": "gambler",
+  "description": "Unpredictable rhythm and sharp feints.",
+  "projectile": "Cards",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/lynne.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "clephus",
+  "name": "Clephus",
+  "style": "dark element",
+  "description": "Sigma\u2019s leader controls the battlefield with dark energy.",
+  "projectile": "Dark Pulse",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/clephus.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "karl",
+  "name": "Karl",
+  "style": "speed and claws",
+  "description": "A ruthless speed fighter with metal claws.",
+  "projectile": null,
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/karl.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "farrol",
+  "name": "Farrol",
+  "style": "brawler",
+  "description": "An aggressive brawler with punishing heavy strikes.",
+  "projectile": null,
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/farrol.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "mohammad",
+  "name": "Mohammad",
+  "style": "mysterious monk",
+  "description": "A hooded Sigma monk who channels arcane seals through his staff.",
+  "projectile": "Rune Bolt",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/mohammad.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "denni",
+  "name": "Denni",
+  "style": "heavy equipment",
+  "description": "A brilliant mechanic with a hydraulic gauntlet and heavy tools.",
+  "projectile": "Piston Shot",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/denni.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "chastity",
+  "name": "Chastity",
+  "style": "holy boomerang",
+  "description": "Roj\u2019s wife, also known as Apple. She controls space with a returning holy boomerang.",
+  "projectile": "Holy Boomerang",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/chastity.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "alberto",
+  "name": "Alberto",
+  "style": "mercenary",
+  "description": "Ranelle\u2019s cousin mixes close combat with carbine fire.",
+  "projectile": "Carbine Shot",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/alberto.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "aljo",
+  "name": "Aljo",
+  "style": "Oracle and tactician",
+  "description": "The leader of the Hunters\u2019 Society fights by reading openings and marking the terrain.",
+  "projectile": "Signal Mark",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/aljo.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "robin",
+  "name": "Robin",
+  "style": "sage",
+  "description": "A sage who attacks through geometric wards and portals.",
+  "projectile": "Portal Shard",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/robin.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "carlson",
+  "name": "Carlson",
+  "style": "rodeo whip",
+  "description": "A rodeo fighter who catches opponents at the end of his whip.",
+  "projectile": null,
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/carlson.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "fred",
+  "name": "Fred",
+  "style": "engineer in powered armor",
+  "description": "A machine expert using an open-frame power suit, a palm laser, and powered strikes.",
+  "projectile": "Palm Laser",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/fred.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "lovejoy",
+  "name": "Lovejoy",
+  "style": "combat technologist",
+  "description": "An IT specialist who fights with a field terminal and fast footwork.",
+  "projectile": "Glitch Packet",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/lovejoy.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "asmodeus",
+  "name": "Asmodeus",
+  "style": "Prince of Hell",
+  "description": "The Prince of Hell fights with infernal fire and crushing gauntlets.",
+  "projectile": "Hellfire",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/asmodeus.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "gensys",
+  "name": "Gensys",
+  "style": "rogue machine intelligence",
+  "description": "A hostile artificial intelligence that directs a swarm of magnetic armor plates.",
+  "projectile": "Emitter Laser",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/gensys.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "enigma",
+  "name": "Enigma",
+  "style": "void sovereign",
+  "description": "Season 2\u2019s antagonist attacks through rifts in the battlefield.",
+  "projectile": "Rift Orb",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/enigma.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "pandemic",
+  "name": "Pandemic",
+  "style": "symbiote fighter",
+  "description": "A woman bonded to a chitinous symbiote who fights with hooked tendrils and amber spores.",
+  "projectile": "Spore Shot",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/pandemic.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "ivanov",
+  "name": "Ivanov",
+  "style": "synthetic phaser",
+  "description": "A synthetic fighter who phases through ordinary projectiles while dashing and throws an energy halo.",
+  "projectile": "Phase Halo",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/ivanov.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass",
+   "strike",
+   "heavy"
+  ]
+ },
+ {
+  "id": "honey",
+  "name": "Honey",
+  "style": "animist",
+  "description": "Calls on small spirits to ward, distract, and counterattack.",
+  "projectile": "Familiar Wisp",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/honey.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "maritess",
+  "name": "Maritess",
+  "style": "ice mage",
+  "description": "Uses frost and her crystal staff to hold opponents at a distance.",
+  "projectile": "Frost Shard",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/maritess.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "arianne",
+  "name": "Arianne",
+  "style": "fire mage",
+  "description": "Pushes forward with wide flames and quick pressure.",
+  "projectile": "Ember Lance",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/arianne.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "kz",
+  "name": "Kz",
+  "style": "water mage",
+  "description": "Redirects pressure with swift footwork and waves of water.",
+  "projectile": "Tide Ribbon",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/kz.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "michelle",
+  "name": "Michelle",
+  "style": "rock mage",
+  "description": "Raises stone and counters at close range with a heavy gauntlet.",
+  "projectile": "Basalt Shot",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/michelle.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "gary",
+  "name": "Gary",
+  "style": "cyber expert",
+  "description": "Tracks clone signals, fights with rapid strikes, and scrambles transmissions.",
+  "projectile": "Signal Burst",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/gary.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "fernan",
+  "name": "Fernan",
+  "style": "swordsman",
+  "description": "A disciplined duelist who punishes missed attacks with a curved sword.",
+  "projectile": null,
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/fernan.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "brayan",
+  "name": "Listher",
+  "style": "nephilim minstrel and brawler",
+  "description": "The bulky half-angel, half-human leader of the Archangels\u2019 Initiative.",
+  "projectile": null,
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/brayan.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "thazar",
+  "name": "Thazar",
+  "style": "cult leader",
+  "description": "The Cult\u2019s leader prepares shadow rites and searches for a Genesis vessel.",
+  "projectile": "Vessel Mark",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/thazar.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "azazel",
+  "name": "Azazel",
+  "style": "King of Hell",
+  "description": "The resurrected King of Hell, playable and the final boss of Ifrit.",
+  "projectile": "Hell Crown",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/azazel.jpg",
+  "needed": [
+   "idle",
+   "fall",
+   "low"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "tyrone",
+  "name": "Tyrone",
+  "style": "morpher",
+  "description": "Season 1\u2019s antagonist transforms into a demon for five seconds.",
+  "projectile": "Abyss Bolt",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/tyrone.jpg",
+  "needed": [
+   "idle",
+   "jump",
+   "fall",
+   "hit",
+   "low",
+   "super"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "lour",
+  "name": "Lour",
+  "style": "healer",
+  "description": "A traveling healer who fights with a staff and restores health with Restorative Light.",
+  "projectile": "Dawnlight Orb",
+  "outfitSheet": true,
+  "reference": "tools/art-brief/reference/lour.jpg",
+  "needed": [
+   "walk-front",
+   "walk-back",
+   "jump",
+   "fall",
+   "mk",
+   "hk",
+   "low"
+  ],
+  "optional": [
+   "walk-pass",
+   "heavy"
+  ]
+ },
+ {
+  "id": "ivanna",
+  "name": "Ivanna",
+  "style": "phase duelist",
+  "description": "Ivan II of Shiva. She phases between positions and sends twin halo pulses down the lane.",
+  "projectile": "Phase Needle",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/ivanna.jpg",
+  "needed": [
+   "fall"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "shtrgoi",
+  "name": "Shtrgoi",
+  "style": "clan morpher",
+  "description": "The rival who guards the secret of Bennedic\u2019s lineage. Claw strikes set up crimson shadow attacks.",
+  "projectile": "Blood Echo",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/shtrgoi.jpg",
+  "needed": [
+   "fall"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "vankov",
+  "name": "Vankov",
+  "style": "machine architect",
+  "description": "Father of all Ivans. He turns their link against them and fights at range with his relay arm.",
+  "projectile": "Command Pulse",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/vankov.jpg",
+  "needed": [
+   "fall"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "precious",
+  "name": "Precious",
+  "style": "wind mage",
+  "description": "The Sol Sisters\u2019 newest recruit. She uses wind to control distance and open routes for survivors.",
+  "projectile": "Crosswind Blade",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/precious.jpg",
+  "needed": [
+   "fall"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "clark",
+  "name": "Clark",
+  "style": "orb tactician",
+  "description": "Known as the Orb. He moves with his field orb and marks openings for the New Hunters\u2019 Society.",
+  "projectile": "Orb Mark",
+  "outfitSheet": false,
+  "reference": "tools/art-brief/reference/clark.jpg",
+  "needed": [
+   "fall"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "juster",
+  "name": "Juster",
+  "style": "red court brawler",
+  "description": "Tyrone\u2019s sinister red clown fights close, then drives rivals back with bursts of cinder.",
+  "projectile": "Cinder Juggle",
+  "outfitSheet": true,
+  "reference": "tools/art-brief/reference/juster.jpg",
+  "needed": [
+   "fall"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "jester",
+  "name": "Jester",
+  "style": "blue court trickster",
+  "description": "Tyrone\u2019s sinister blue clown fights with quick kicks, feints, and icy bells.",
+  "projectile": "Silver Bell",
+  "outfitSheet": true,
+  "reference": "tools/art-brief/reference/jester.jpg",
+  "needed": [
+   "fall"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "berico",
+  "name": "Berico",
+  "style": "Genesis spawn bruiser",
+  "description": "A demonic cult leader and one half of the Couple. A heavy striker who can wrench open a Genesis breach.",
+  "projectile": "Breach Wave",
+  "outfitSheet": true,
+  "reference": "tools/art-brief/reference/berico.jpg",
+  "needed": [
+   "fall"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ },
+ {
+  "id": "oliquino",
+  "name": "Oliquino",
+  "style": "Genesis spawn seer",
+  "description": "A demonic cult leader and one half of the Couple. She tracks lost signals and binds a rival with Genesis energy.",
+  "projectile": "Thread Mark",
+  "outfitSheet": true,
+  "reference": "tools/art-brief/reference/oliquino.jpg",
+  "needed": [
+   "fall"
+  ],
+  "optional": [
+   "walk-pass"
+  ]
+ }
+]
